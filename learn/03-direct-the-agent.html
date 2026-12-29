@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Write clearer requests, choose useful context, set constraints, and define done before delegating.">
+  <title>Direct the agent — The Agentic Coding Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2420'/%3E%3Cpath d='M20 40c0-8 6-14 14-14s14 6 14 14-6 14-14 14S20 48 20 40Z' fill='none' stroke='%23f3eee2' stroke-width='4'/%3E%3Cpath d='M42 40l8-8M42 24l8 8' fill='none' stroke='%23b94f35' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 12a7 7 0 0 1 12-4.5M19 12a7 7 0 0 1-12 4.5" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 3.5v4.2M16 16.3v4.2M16 7.7l-3.2 2.2M16 16.3l-3.2 2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Agentic Coding Lab
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../learn/index.html" aria-current="page">Learn</a>
+        <a href="../lab.html">Lab</a>
+        <a href="../tools.html">Tools</a>
+        <a href="../playbook.html">Playbook</a>
+        <a href="../glossary.html">Glossary</a>
+      </nav>
+      <a class="header-cta" href="../learn/index.html">Start learning</a>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile">
+          <a href="../learn/index.html">Course</a>
+          <a href="../lab.html">Lab</a>
+          <a href="../tools.html">Tools</a>
+          <a href="../playbook.html">Playbook</a>
+          <a href="../glossary.html">Glossary</a>
+          <a class="mobile-cta" href="../learn/index.html">Start learning</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+<div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+        <a href="../learn/index.html">Learn</a> <span aria-hidden="true">/</span>
+        Module 03
+      </nav>
+
+      <header class="lesson-header">
+        <p class="eyebrow">Module 03 / Learn</p>
+        <h1>Direct the agent</h1>
+        <p class="lede">Write clearer requests, choose useful context, set constraints, and define what “done” means before the agent starts.</p>
+        <div class="lesson-meta"><span>Prompting</span><span>Beginner-friendly</span><span>Includes a prompt coach</span></div>
+      </header>
+
+      <div class="lesson-layout">
+        <div class="lesson-content">
+          <section id="goals">
+<h2>What you’ll be able to do</h2>
+<ul>
+  <li>Write a request with a goal, useful context, constraints, and a definition of done.</li>
+  <li>Choose context that is relevant and safe to share.</li>
+  <li>Decide when to ask for a plan before the agent acts.</li>
+</ul>
+</section>
+
+<section id="why">
+<h2>Why the first request matters</h2>
+<p>A vague request gives the agent room to fill gaps with assumptions. Those assumptions may be reasonable, but they may not match what you want. The earlier you make the goal and constraints clear, the easier it is to review a small result.</p>
+<p>This does not mean every request must be a formal specification. It means the important parts should be explicit enough that you can tell whether the work is done.</p>
+</section>
+
+<section id="shape">
+<h2>A useful shape</h2>
+<div class="example">
+  <p class="example-label">A practical request shape</p>
+  <p><strong>Goal:</strong> one outcome you want.</p>
+  <p><strong>Context:</strong> the files, error, or behavior the agent needs.</p>
+  <p><strong>Constraints:</strong> scope, style, dependencies, and what not to change.</p>
+  <p><strong>Definition of done:</strong> how you will check it.</p>
+  <p><strong>Example:</strong> optional, but useful for format or expected behavior.</p>
+</div>
+<p>You can use this shape in a chat message or a file. A short request is fine; the important thing is that the key details are not missing.</p>
+</section>
+
+<section id="example-compare">
+<h2>Before and after</h2>
+<div class="example">
+  <p class="example-label">Vague</p>
+  <p>“Make my portfolio better.”</p>
+  <p><strong>Why it is hard to check:</strong> “Better” could mean design, speed, content, or accessibility. The agent might change a lot and you may not know what to review.</p>
+</div>
+<div class="example">
+  <p class="example-label">Sharper</p>
+  <p>“Add a skip-link to the header in index.html. It should appear on keyboard focus, move focus to the main content, and not change the visual layout for mouse users. Do not change the navigation links. Check it with a keyboard and on a narrow screen.”</p>
+  <p><strong>Why it is easier to check:</strong> it names the file, the behavior, the constraints, and the checks. It is still small enough to review.</p>
+</div>
+</section>
+
+<section id="context">
+<h2>Context: what to include</h2>
+<ul>
+  <li>The relevant file or a small excerpt, not the whole repository by default.</li>
+  <li>The exact error, expected behavior, and steps to reproduce.</li>
+  <li>Project conventions: how to run it, how tests work, and the style you want.</li>
+  <li>The constraint that matters: “do not change the API,” “no new dependencies,” “keep the layout.”</li>
+</ul>
+<div class="note note-warning">
+  <span class="note-label">Do not paste</span>
+  <p>API keys, passwords, private tokens, `.env` contents, or personal data. If the agent needs a value, use a placeholder or a safe test value. Assume anything you paste may be included in the model context.</p>
+</div>
+</section>
+
+<section id="plan">
+<h2>Plan-first vs act-first</h2>
+<p>For a small, low-risk change, you can ask for a direct edit and review the diff. For a larger or riskier task, ask for a plan first. A plan can reveal missing context, scope creep, or a permission problem before files change.</p>
+<ul>
+  <li><strong>Plan first:</strong> multi-file changes, migrations, shared code, uncertain requirements, or destructive commands.</li>
+  <li><strong>Act first:</strong> a tiny, reversible edit in a clean branch, with a clear success check.</li>
+</ul>
+<p>If the agent starts acting before you agree on the approach, you can stop it or ask it to switch to planning. The workflow is yours to control.</p>
+</section>
+
+<section id="prompt-coach">
+<h2>Try the prompt coach</h2>
+<div class="exercise" data-prompt-coach>
+  <p class="exercise-kicker">Exercise</p>
+  <h2>Build a clearer request</h2>
+  <p>Fill in the pieces. The coach will show a copyable prompt and point out missing core sections. It uses rule-based feedback; it is not an AI judge.</p>
+  <form class="coach" data-coach-form>
+    <div class="field">
+      <label for="coach-goal-03">Goal</label>
+      <textarea id="coach-goal-03" data-field="goal" placeholder="Name one outcome you want."></textarea>
+    </div>
+    <div class="field">
+      <label for="coach-context-03">Context</label>
+      <textarea id="coach-context-03" data-field="context" placeholder="Files, errors, or behavior the agent should know."></textarea>
+    </div>
+    <div class="field">
+      <label for="coach-constraints-03">Constraints</label>
+      <textarea id="coach-constraints-03" data-field="constraints" placeholder="Scope, style, dependencies, files to avoid."></textarea>
+    </div>
+    <div class="field">
+      <label for="coach-success-03">Definition of done</label>
+      <textarea id="coach-success-03" data-field="success" placeholder="How will you know it works?"></textarea>
+    </div>
+    <div class="field">
+      <label for="coach-example-03">Example (optional)</label>
+      <textarea id="coach-example-03" data-field="example" placeholder="An example input/output or reference."></textarea>
+    </div>
+    <div class="coach-actions">
+      <button type="submit" class="btn btn-primary small">Build my prompt</button>
+      <button type="button" class="btn btn-ghost small" data-coach-example>Use an example</button>
+    </div>
+  </form>
+
+  <div class="coach-output" data-coach-output hidden>
+    <h3>Your prompt</h3>
+    <p class="coach-prompt" data-coach-prompt></p>
+    <p class="coach-feedback" data-coach-feedback></p>
+    <button type="button" class="copy-btn" data-coach-copy>Copy prompt</button>
+  </div>
+</div>
+</section>
+
+<section id="try-it">
+<h2>Try it</h2>
+<div class="exercise">
+  <p class="exercise-kicker">Try it</p>
+  <h2>Rewrite one real request</h2>
+  <p>Take a message you have sent or received recently. Rewrite it using the goal/context/constraints/definition-of-done shape. Then ask yourself:</p>
+  <ul>
+    <li>What is one outcome?</li>
+    <li>What context is actually needed?</li>
+    <li>What should not change?</li>
+    <li>How will I check it?</li>
+    <li>Is this small enough for one safe step?</li>
+  </ul>
+</div>
+</section>
+
+<div class="takeaways">
+  <h2>Key takeaways</h2>
+  <ol>
+    <li>A clear request reduces guesswork and makes review easier.</li>
+    <li>Context should be relevant, sufficient, and safe to share.</li>
+    <li>Use a plan for larger or riskier work; act first only for small, reversible steps.</li>
+    <li>A definition of done turns “looks good” into a check you can run.</li>
+  </ol>
+</div>
+        </div>
+        <aside class="lesson-aside" aria-label="Module navigation">
+          <h2>In this module</h2>
+          <ul>
+            <li><a href="#goals">What you’ll be able to do</a></li>
+            <li><a href="#why">Why the first request matters</a></li>
+            <li><a href="#shape">A useful shape</a></li>
+            <li><a href="#example-compare">Before and after</a></li>
+            <li><a href="#context">Context: what to include</a></li>
+            <li><a href="#plan">Plan-first vs act-first</a></li>
+            <li><a href="#prompt-coach">Try the prompt coach</a></li>
+            <li><a href="#try-it">Try it</a></li>
+          </ul>
+          <div class="note">
+            <span class="note-label">Keep this in mind</span>
+            <p>The agent is a tool, not an authority. You stay responsible for what ships.</p>
+          </div>
+          <p class="fine"><a href="../learn/index.html">All modules</a></p>
+        </aside>
+      </div>
+
+      <div class="pagination">
+        <a href="02-how-agents-work.html">← Module 02: How an agent works</a>
+        <a href="04-check-the-work.html">Module 04: Check the work →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>The Agentic Coding Lab</strong>
+        <p>A student-made, interactive course about agentic coding with Hermes Agent and Codex.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="../learn/index.html">Learn</a>
+        <a href="../lab.html">Lab</a>
+        <a href="../tools.html">Tools</a>
+        <a href="../playbook.html">Playbook</a>
+        <a href="../glossary.html">Glossary</a>
+      </nav>
+      <div>
+        <p>Last verified: Dec 29, 2026.</p>
+        <p>Product details are general and change. Check official docs before relying on them.</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>Student-made educational project. Not official documentation for Hermes Agent or Codex. Not affiliated with Nous Research or OpenAI.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

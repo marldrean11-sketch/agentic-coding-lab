@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Run the full agentic coding loop on a small portfolio feature and document what you verified.">
+  <title>Build something small — The Agentic Coding Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2420'/%3E%3Cpath d='M20 40c0-8 6-14 14-14s14 6 14 14-6 14-14 14S20 48 20 40Z' fill='none' stroke='%23f3eee2' stroke-width='4'/%3E%3Cpath d='M42 40l8-8M42 24l8 8' fill='none' stroke='%23b94f35' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 12a7 7 0 0 1 12-4.5M19 12a7 7 0 0 1-12 4.5" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 3.5v4.2M16 16.3v4.2M16 7.7l-3.2 2.2M16 16.3l-3.2 2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Agentic Coding Lab
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../learn/index.html" aria-current="page">Learn</a>
+        <a href="../lab.html">Lab</a>
+        <a href="../tools.html">Tools</a>
+        <a href="../playbook.html">Playbook</a>
+        <a href="../glossary.html">Glossary</a>
+      </nav>
+      <a class="header-cta" href="../learn/index.html">Start learning</a>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile">
+          <a href="../learn/index.html">Course</a>
+          <a href="../lab.html">Lab</a>
+          <a href="../tools.html">Tools</a>
+          <a href="../playbook.html">Playbook</a>
+          <a href="../glossary.html">Glossary</a>
+          <a class="mobile-cta" href="../learn/index.html">Start learning</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+<div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+        <a href="../learn/index.html">Learn</a> <span aria-hidden="true">/</span>
+        Module 06
+      </nav>
+
+      <header class="lesson-header">
+        <p class="eyebrow">Module 06 / Learn</p>
+        <h1>Build something small</h1>
+        <p class="lede">Run the full loop on a small portfolio feature, then document what you asked, what changed, and what you verified.</p>
+        <div class="lesson-meta"><span>Capstone</span><span>Some project help useful</span><span>Includes a local tracker</span></div>
+      </header>
+
+      <div class="lesson-layout">
+        <div class="lesson-content">
+          <section id="goals">
+<h2>What you’ll be able to do</h2>
+<ul>
+  <li>Choose a small, useful feature and scope it for one loop.</li>
+  <li>Run the full workflow: prompt, plan, patch, prove, and reflect.</li>
+  <li>Document what you asked, what changed, and what you verified.</li>
+</ul>
+</section>
+
+<section id="build">
+<h2>What you’ll build</h2>
+<p>The capstone is deliberately small. Pick one of these, or choose your own small portfolio feature:</p>
+<ul>
+  <li><strong>Theme toggle:</strong> add a light/dark toggle that persists across reloads and respects keyboard use.</li>
+  <li><strong>Project filter:</strong> add a simple filter to a project list, with accessible status feedback.</li>
+  <li><strong>Small component:</strong> add a useful component, such as a “back to top” link or a reading progress indicator.</li>
+</ul>
+<p>The exact feature matters less than the workflow. You are practicing how to scope, inspect, verify, and document a change.</p>
+</section>
+
+<section id="choose">
+<h2>Choose a small feature</h2>
+<p>A good capstone is small enough to review in one sitting. It should have a clear user, a clear outcome, and a check. Avoid “redesign the whole site” or “add authentication” for this exercise.</p>
+<div class="example">
+  <p class="example-label">A reasonable scope</p>
+  <p>“Add a dark-mode toggle to the portfolio’s single-page homepage. Keep the layout unchanged. Use CSS variables. Persist the choice in localStorage. Check keyboard use and reload behavior.”</p>
+  <p><strong>Why it works:</strong> one file or a small set of files, a visible behavior, a clear constraint, and several checks.</p>
+</div>
+</section>
+
+<section id="run">
+<h2>Run the loop</h2>
+<ol class="steps">
+  <li data-step="01"><strong>Prompt:</strong> write the request with goal, context, constraints, and definition of done.</li>
+  <li data-step="02"><strong>Plan:</strong> ask for a plan if the change touches multiple files or shared behavior.</li>
+  <li data-step="03"><strong>Patch:</strong> make the change on a branch. Review the diff.</li>
+  <li data-step="04"><strong>Prove:</strong> run checks, reproduce the behavior, and test the edge cases.</li>
+  <li data-step="05"><strong>Reflect:</strong> document what worked, what you checked, and what you would change.</li>
+</ol>
+</section>
+
+<section id="document">
+<h2>Document the result</h2>
+<p>A short case study makes the work legible. Use this template:</p>
+<ol>
+  <li><strong>Problem:</strong> what was annoying or missing?</li>
+  <li><strong>Request:</strong> the prompt you used (or a summary of it).</li>
+  <li><strong>Agent actions:</strong> what it read, changed, or ran.</li>
+  <li><strong>Your checks:</strong> tests, manual reproduction, edge cases.</li>
+  <li><strong>Result:</strong> what works, what is still imperfect.</li>
+  <li><strong>Next:</strong> what you would do differently.</li>
+</ol>
+</section>
+
+<section id="tracker">
+<h2>Capstone tracker</h2>
+<div class="exercise">
+  <p class="exercise-kicker">Exercise</p>
+  <h2>Track your build</h2>
+  <p>Save your progress in this browser. Nothing is uploaded. Use the checklist as you work, then add a short reflection.</p>
+  <form data-tracker>
+    <fieldset>
+      <legend>Setup</legend>
+      <label><input type="checkbox" value="scope"> <span>I wrote one outcome and a definition of done.</span></label>
+      <label><input type="checkbox" value="branch"> <span>I created a branch or checkpoint/backup.</span></label>
+      <label><input type="checkbox" value="context"> <span>I gathered relevant, safe context.</span></label>
+      <label><input type="checkbox" value="review"> <span>I plan to review the diff before accepting it.</span></label>
+      <label><input type="checkbox" value="verify"> <span>I know how I will verify the result.</span></label>
+    </fieldset>
+
+    <div class="field">
+      <label for="capstone-built">What I built</label>
+      <textarea id="capstone-built" data-tracker-field placeholder="A short description of the feature."></textarea>
+    </div>
+    <div class="field">
+      <label for="capstone-checked">What I checked</label>
+      <textarea id="capstone-checked" data-tracker-field placeholder="Tests, manual checks, edge cases."></textarea>
+    </div>
+    <div class="field">
+      <label for="capstone-next">What I’d do next</label>
+      <textarea id="capstone-next" data-tracker-field placeholder="Next steps or open questions."></textarea>
+    </div>
+
+    <div class="progress-line">
+      <span data-tracker-status aria-live="polite">0 of 5 setup steps checked.</span>
+      <span class="fine">Saved locally</span>
+    </div>
+
+    <div class="coach-actions">
+      <button type="submit" class="btn btn-primary small">Save progress</button>
+      <button type="button" class="btn btn-ghost small" data-tracker-reset>Clear saved progress</button>
+    </div>
+  </form>
+</div>
+</section>
+
+<section id="try-it">
+<h2>Try it</h2>
+<div class="exercise">
+  <p class="exercise-kicker">Try it</p>
+  <h2>Document one loop</h2>
+  <p>Write a short case study using the template above. Include the prompt, the agent actions, your checks, and one thing you would do differently. If you did not use an agent, write the workflow you would use.</p>
+</div>
+</section>
+
+<div class="takeaways">
+  <h2>Key takeaways</h2>
+  <ol>
+    <li>Small scopes make agentic work easier to review and recover.</li>
+    <li>The loop includes planning and proving, not just editing.</li>
+    <li>Documentation turns a one-off result into something you can learn from.</li>
+    <li>You can run this workflow with or without a specific tool.</li>
+  </ol>
+</div>
+        </div>
+        <aside class="lesson-aside" aria-label="Module navigation">
+          <h2>In this module</h2>
+          <ul>
+            <li><a href="#goals">What you’ll be able to do</a></li>
+            <li><a href="#build">What you’ll build</a></li>
+            <li><a href="#choose">Choose a small feature</a></li>
+            <li><a href="#run">Run the loop</a></li>
+            <li><a href="#document">Document the result</a></li>
+            <li><a href="#tracker">Capstone tracker</a></li>
+            <li><a href="#try-it">Try it</a></li>
+          </ul>
+          <div class="note">
+            <span class="note-label">Keep this in mind</span>
+            <p>The agent is a tool, not an authority. You stay responsible for what ships.</p>
+          </div>
+          <p class="fine"><a href="../learn/index.html">All modules</a></p>
+        </aside>
+      </div>
+
+      <div class="pagination">
+        <a href="05-stay-safe.html">← Module 05: Stay safe</a>
+        <a href="index.html">Back to the course →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>The Agentic Coding Lab</strong>
+        <p>A student-made, interactive course about agentic coding with Hermes Agent and Codex.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="../learn/index.html">Learn</a>
+        <a href="../lab.html">Lab</a>
+        <a href="../tools.html">Tools</a>
+        <a href="../playbook.html">Playbook</a>
+        <a href="../glossary.html">Glossary</a>
+      </nav>
+      <div>
+        <p>Last verified: Dec 29, 2026.</p>
+        <p>Product details are general and change. Check official docs before relying on them.</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>Student-made educational project. Not official documentation for Hermes Agent or Codex. Not affiliated with Nous Research or OpenAI.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

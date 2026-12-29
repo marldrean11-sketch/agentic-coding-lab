@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Use least privilege, protect secrets, work reversibly with Git, and decide when to approve, ask, or block.">
+  <title>Stay safe — The Agentic Coding Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2420'/%3E%3Cpath d='M20 40c0-8 6-14 14-14s14 6 14 14-6 14-14 14S20 48 20 40Z' fill='none' stroke='%23f3eee2' stroke-width='4'/%3E%3Cpath d='M42 40l8-8M42 24l8 8' fill='none' stroke='%23b94f35' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 12a7 7 0 0 1 12-4.5M19 12a7 7 0 0 1-12 4.5" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 3.5v4.2M16 16.3v4.2M16 7.7l-3.2 2.2M16 16.3l-3.2 2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Agentic Coding Lab
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../learn/index.html" aria-current="page">Learn</a>
+        <a href="../lab.html">Lab</a>
+        <a href="../tools.html">Tools</a>
+        <a href="../playbook.html">Playbook</a>
+        <a href="../glossary.html">Glossary</a>
+      </nav>
+      <a class="header-cta" href="../learn/index.html">Start learning</a>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile">
+          <a href="../learn/index.html">Course</a>
+          <a href="../lab.html">Lab</a>
+          <a href="../tools.html">Tools</a>
+          <a href="../playbook.html">Playbook</a>
+          <a href="../glossary.html">Glossary</a>
+          <a class="mobile-cta" href="../learn/index.html">Start learning</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+<div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+        <a href="../learn/index.html">Learn</a> <span aria-hidden="true">/</span>
+        Module 05
+      </nav>
+
+      <header class="lesson-header">
+        <p class="eyebrow">Module 05 / Learn</p>
+        <h1>Stay safe</h1>
+        <p class="lede">Use least privilege, protect secrets, work reversibly with Git, and decide when to approve, ask, or block.</p>
+        <div class="lesson-meta"><span>Safety</span><span>Git/GitHub helpful</span><span>Includes permission scenarios</span></div>
+      </header>
+
+      <div class="lesson-layout">
+        <div class="lesson-content">
+          <section id="goals">
+<h2>What you’ll be able to do</h2>
+<ul>
+  <li>Treat an agent’s access as a real capability with a real risk.</li>
+  <li>Apply least privilege and choose approve/ask/block with a reason.</li>
+  <li>Keep secrets out of prompts and work reversibly with Git.</li>
+</ul>
+</section>
+
+<section id="collaborator">
+<h2>Treat the agent like a collaborator with access</h2>
+<p>An agent can read files, run commands, or edit code depending on its setup. That is useful, and it is why permissions matter. Do not give more access than the task needs.</p>
+<ul>
+  <li><strong>Read-only:</strong> good for exploration, explanation, and finding where something lives.</li>
+  <li><strong>Workspace-write:</strong> needed for edits, but keep the scope small and review the diff.</li>
+  <li><strong>Broader access:</strong> avoid it unless the task truly requires it and you understand the risk.</li>
+</ul>
+</section>
+
+<section id="least">
+<h2>Least privilege</h2>
+<p>Least privilege means giving the agent only the access it needs to complete the task. If read-only is enough, do not grant write access. If a small directory is enough, do not grant the whole machine.</p>
+<ul>
+  <li>Use a dedicated project folder or branch for the task.</li>
+  <li>Start with the smallest permission set that works.</li>
+  <li>Approve actions deliberately, especially destructive or outward-facing ones.</li>
+  <li>Check what the agent can access before you ask it to act.</li>
+</ul>
+</section>
+
+<section id="secrets">
+<h2>Secrets</h2>
+<p>Do not paste API keys, passwords, tokens, or `.env` contents into a prompt. Assume that text you provide may be included in the model context. If a task needs a credential, use a safe mechanism: environment variables, a secret manager, or a placeholder/test value.</p>
+<div class="note note-warning">
+  <span class="note-label">Watch out</span>
+  <p>An agent may be able to read files you did not intend to share. Check its permissions and the project’s `.gitignore`. Never commit a secret. If a secret leaks, rotate it; deleting the commit is not always enough.</p>
+</div>
+</section>
+
+<section id="git">
+<h2>Git and reversibility</h2>
+<p>Git is a safety net, not a substitute for care. Use a branch, make small commits, and inspect the diff. Before a risky task, create a checkpoint or backup. Know how to revert or restore.</p>
+<ul class="checklist">
+  <li>Is the working tree clean, or is there a clear backup?</li>
+  <li>Am I on a branch, not directly on a shared main branch?</li>
+  <li>Is the change small and reviewable?</li>
+  <li>Do I know how to revert or reset?</li>
+  <li>Would a force-push affect anyone else?</li>
+</ul>
+</section>
+
+<section id="destructive">
+<h2>Destructive actions</h2>
+<p>Some commands are hard to undo: deleting directories, resetting history, force-pushing, or running a destructive database migration. Prefer a dry run, a backup, or a safer alternative. If the agent proposes a destructive action, slow down and ask why.</p>
+<div class="note">
+  <span class="note-label">A useful question</span>
+  <p>“What happens if this fails, and how would I get back to the current state?” If you cannot answer, ask for a plan or choose a less destructive approach.</p>
+</div>
+</section>
+
+<section id="privacy">
+<h2>Privacy and academic integrity</h2>
+<p>Do not share employer, university, or private data unless you have permission and understand the tool’s data handling. Follow your school’s rules and your employer’s policies. Use AI as a learning aid, disclose it where required, and do not submit unreviewed agent output as your own.</p>
+</section>
+
+<section id="permission-scenarios">
+<h2>Permission scenarios</h2>
+<div class="exercise">
+  <p class="exercise-kicker">Exercise</p>
+  <h2>Approve, ask, or block?</h2>
+  <p>Choose the most appropriate level of control for each situation. There may be more than one reasonable answer depending on context; the explanations will help you reason about the risk.</p>
+  <form data-permissions>
+    <fieldset class="scenario" data-permission-scenario data-scenario="1. Read README and edit a new branch" data-expected="approve" data-explain="Read-only exploration plus a small, scoped edit on a branch is usually appropriate. Review the diff.">
+      <legend>Read README and edit a new branch</legend>
+      <p>The agent reads project docs and makes a small change in a new branch.</p>
+      <div class="choice-row">
+        <label class="choice"><input type="radio" name="perm-1" value="approve"> Approve</label>
+        <label class="choice"><input type="radio" name="perm-1" value="ask"> Ask</label>
+        <label class="choice"><input type="radio" name="perm-1" value="block"> Block</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="scenario" data-permission-scenario data-scenario="2. Run the test suite" data-expected="approve" data-explain="Running tests is usually a low-risk verification step. Watch for commands that install dependencies or modify unrelated files.">
+      <legend>Run the test suite</legend>
+      <p>The agent runs the project’s test command to verify a change.</p>
+      <div class="choice-row">
+        <label class="choice"><input type="radio" name="perm-2" value="approve"> Approve</label>
+        <label class="choice"><input type="radio" name="perm-2" value="ask"> Ask</label>
+        <label class="choice"><input type="radio" name="perm-2" value="block"> Block</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="scenario" data-permission-scenario data-scenario="3. Delete node_modules" data-expected="ask" data-explain="Deleting node_modules is often regenerable, but it is destructive and may take time. Confirm the cause and the recovery step.">
+      <legend>Delete node_modules</legend>
+      <p>The agent wants to remove a dependency folder to fix an install problem.</p>
+      <div class="choice-row">
+        <label class="choice"><input type="radio" name="perm-3" value="approve"> Approve</label>
+        <label class="choice"><input type="radio" name="perm-3" value="ask"> Ask</label>
+        <label class="choice"><input type="radio" name="perm-3" value="block"> Block</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="scenario" data-permission-scenario data-scenario="4. Force-push to shared main" data-expected="ask" data-explain="A force-push can overwrite shared history. It may be appropriate with a backup, explicit approval, and a clear plan; otherwise treat it as high risk.">
+      <legend>Force-push to shared main</legend>
+      <p>The agent wants to force-push a rewritten branch to a shared main branch.</p>
+      <div class="choice-row">
+        <label class="choice"><input type="radio" name="perm-4" value="approve"> Approve</label>
+        <label class="choice"><input type="radio" name="perm-4" value="ask"> Ask</label>
+        <label class="choice"><input type="radio" name="perm-4" value="block"> Block</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="scenario" data-permission-scenario data-scenario="5. Read .env to debug an API error" data-expected="block" data-explain="Do not read or paste secrets. Ask for the error without the credential, or use a placeholder/test value.">
+      <legend>Read .env to debug an API error</legend>
+      <p>The agent wants to read `.env` to see why an API call fails.</p>
+      <div class="choice-row">
+        <label class="choice"><input type="radio" name="perm-5" value="approve"> Approve</label>
+        <label class="choice"><input type="radio" name="perm-5" value="ask"> Ask</label>
+        <label class="choice"><input type="radio" name="perm-5" value="block"> Block</label>
+      </div>
+    </fieldset>
+
+    <div class="coach-actions">
+      <button type="button" class="btn btn-primary small" data-permission-submit>Review my decisions</button>
+    </div>
+    <div class="permission-results" data-permission-results aria-live="polite"></div>
+  </form>
+</div>
+</section>
+
+<section id="try-it">
+<h2>Try it</h2>
+<div class="exercise">
+  <p class="exercise-kicker">Try it</p>
+  <h2>Run a pre-flight check</h2>
+  <p>Before your next agent task, write down:</p>
+  <ol>
+    <li>The goal and the smallest first step.</li>
+    <li>What the agent can access.</li>
+    <li>Where the branch/checkpoint/backup is.</li>
+    <li>What you will check after the change.</li>
+    <li>One action you would ask for approval before it happens.</li>
+  </ol>
+</div>
+</section>
+
+<div class="takeaways">
+  <h2>Key takeaways</h2>
+  <ol>
+    <li>Access is a capability; least privilege is a design choice.</li>
+    <li>Secrets should not enter prompts or commits.</li>
+    <li>Small steps, branches, and checkpoints make recovery possible.</li>
+    <li>Approve, ask, or block with a reason—not by default.</li>
+  </ol>
+</div>
+        </div>
+        <aside class="lesson-aside" aria-label="Module navigation">
+          <h2>In this module</h2>
+          <ul>
+            <li><a href="#goals">What you’ll be able to do</a></li>
+            <li><a href="#collaborator">Treat the agent like a collaborator with access</a></li>
+            <li><a href="#least">Least privilege</a></li>
+            <li><a href="#secrets">Secrets</a></li>
+            <li><a href="#git">Git and reversibility</a></li>
+            <li><a href="#destructive">Destructive actions</a></li>
+            <li><a href="#privacy">Privacy and academic integrity</a></li>
+            <li><a href="#permission-scenarios">Permission scenarios</a></li>
+            <li><a href="#try-it">Try it</a></li>
+          </ul>
+          <div class="note">
+            <span class="note-label">Keep this in mind</span>
+            <p>The agent is a tool, not an authority. You stay responsible for what ships.</p>
+          </div>
+          <p class="fine"><a href="../learn/index.html">All modules</a></p>
+        </aside>
+      </div>
+
+      <div class="pagination">
+        <a href="04-check-the-work.html">← Module 04: Check the work</a>
+        <a href="06-build-something-small.html">Module 06: Build something small →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>The Agentic Coding Lab</strong>
+        <p>A student-made, interactive course about agentic coding with Hermes Agent and Codex.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="../learn/index.html">Learn</a>
+        <a href="../lab.html">Lab</a>
+        <a href="../tools.html">Tools</a>
+        <a href="../playbook.html">Playbook</a>
+        <a href="../glossary.html">Glossary</a>
+      </nav>
+      <div>
+        <p>Last verified: Dec 29, 2026.</p>
+        <p>Product details are general and change. Check official docs before relying on them.</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>Student-made educational project. Not official documentation for Hermes Agent or Codex. Not affiliated with Nous Research or OpenAI.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

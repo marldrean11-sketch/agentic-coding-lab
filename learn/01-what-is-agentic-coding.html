@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="An introduction to autocomplete, chat assistants, agents, and the agentic coding loop.">
+  <title>What is agentic coding? — The Agentic Coding Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2420'/%3E%3Cpath d='M20 40c0-8 6-14 14-14s14 6 14 14-6 14-14 14S20 48 20 40Z' fill='none' stroke='%23f3eee2' stroke-width='4'/%3E%3Cpath d='M42 40l8-8M42 24l8 8' fill='none' stroke='%23b94f35' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 12a7 7 0 0 1 12-4.5M19 12a7 7 0 0 1-12 4.5" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 3.5v4.2M16 16.3v4.2M16 7.7l-3.2 2.2M16 16.3l-3.2 2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Agentic Coding Lab
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../learn/index.html" aria-current="page">Learn</a>
+        <a href="../lab.html">Lab</a>
+        <a href="../tools.html">Tools</a>
+        <a href="../playbook.html">Playbook</a>
+        <a href="../glossary.html">Glossary</a>
+      </nav>
+      <a class="header-cta" href="../learn/index.html">Start learning</a>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile">
+          <a href="../learn/index.html">Course</a>
+          <a href="../lab.html">Lab</a>
+          <a href="../tools.html">Tools</a>
+          <a href="../playbook.html">Playbook</a>
+          <a href="../glossary.html">Glossary</a>
+          <a class="mobile-cta" href="../learn/index.html">Start learning</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+<div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+        <a href="../learn/index.html">Learn</a> <span aria-hidden="true">/</span>
+        Module 01
+      </nav>
+
+      <header class="lesson-header">
+        <p class="eyebrow">Module 01 / Learn</p>
+        <h1>What is agentic coding?</h1>
+        <p class="lede">Learn the difference between autocomplete, a chat assistant, and an agent—and why the loop changes how you work.</p>
+        <div class="lesson-meta"><span>Beginner-friendly</span><span>No prior AI experience</span><span>Includes a quick check</span></div>
+      </header>
+
+      <div class="lesson-layout">
+        <div class="lesson-content">
+          <section id="goals">
+<h2>What you’ll be able to do</h2>
+<ul>
+  <li>Tell the difference between autocomplete, a chat assistant, and an agent.</li>
+  <li>Explain what “agentic coding” means in plain language.</li>
+  <li>Recognize why human review is part of the workflow.</li>
+</ul>
+</section>
+
+<section id="three-kinds">
+<h2>Three kinds of help</h2>
+<p>AI tools can sound similar from the outside. The useful question is not “Is it AI?” but “What can it actually do, and what do I still have to do?”</p>
+
+<div class="table-wrap">
+  <table>
+    <caption class="visually-hidden">Comparison of autocomplete, chat assistants, and agents</caption>
+    <thead>
+      <tr>
+        <th scope="col">Kind of help</th>
+        <th scope="col">What it usually does</th>
+        <th scope="col">What it usually does not do by itself</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Autocomplete</th>
+        <td>Suggests the next text or code as you type.</td>
+        <td>Edit files, run tests, or pursue a multi-step goal.</td>
+      </tr>
+      <tr>
+        <th scope="row">Chat assistant</th>
+        <td>Answers questions, explains code, or generates a draft in chat.</td>
+        <td>Usually does not change your project unless it is connected to tools.</td>
+      </tr>
+      <tr>
+        <th scope="row">Agent</th>
+        <td>Can use tools, work through a loop, and take actions such as reading files, editing, or running commands—within its permissions.</td>
+        <td>Is not automatically correct, safe, or appropriate for every task. It still needs review.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The boundary is not always crisp. A chat assistant can be connected to tools, and an editor can include both completion and agent features. Look at what the tool can access and what it is allowed to do.</p>
+</section>
+
+<section id="agentic">
+<h2>What “agentic” means</h2>
+<p>“Agentic” describes a system that tries to accomplish a goal by taking actions, not just by producing text. In coding, that often means a loop: the agent gets a goal, uses tools or forms a plan, acts, observes the result, and adjusts.</p>
+<p>The loop can look like this:</p>
+<ol class="steps">
+  <li data-step="01"><strong>Prompt:</strong> you state a goal, some context, and what done looks like.</li>
+  <li data-step="02"><strong>Plan:</strong> the agent decides on an approach, or asks a question when the request is too ambiguous.</li>
+  <li data-step="03"><strong>Patch:</strong> it reads or edits files, runs commands, or uses another tool—subject to permissions.</li>
+  <li data-step="04"><strong>Prove:</strong> you or the agent runs checks; you inspect the result and decide whether to repeat or stop.</li>
+</ol>
+<p>The loop is not magic. It is a way to organize work. The human stays in the loop at the points that matter.</p>
+</section>
+
+<section id="example">
+<h2>A small example</h2>
+<div class="example">
+  <p class="example-label">Same wish, different scope</p>
+  <p><strong>“Fix my site.”</strong> This gives the agent almost nothing to check. It might change many files, make assumptions, or “fix” something that was not broken.</p>
+  <p><strong>“Add a dark-mode toggle to the static study page. Keep the current layout. Use CSS variables. The toggle should persist after reload and work with a keyboard.”</strong> This is still a small request, but it has a goal, constraints, and a way to check the result.</p>
+</div>
+<p>The second request is not perfect, but it gives you and the agent a shared target. That is the point.</p>
+</section>
+
+<section id="limits">
+<h2>What it is not</h2>
+<ul>
+  <li>It is not an autopilot. You remain responsible for the result.</li>
+  <li>It is not a substitute for understanding. If you cannot explain the change, you are not ready to ship it.</li>
+  <li>It is not guaranteed to be correct. It can misunderstand, invent details, or miss context.</li>
+  <li>It is not automatically safe. Access to files and commands is a real capability, not a decorative feature.</li>
+</ul>
+<div class="note note-warning">
+  <span class="note-label">Watch out</span>
+  <p>A confident summary is not evidence. The agent may say “done” while the tests are unrelated, the diff touches unexpected files, or the real workflow still fails. Check the work yourself.</p>
+</div>
+</section>
+
+<section id="quick-check">
+<h2>Quick check</h2>
+
+<div class="quiz" data-quiz data-correct-feedback="Correct. Autocomplete is mainly predicting likely text or code." data-incorrect-feedback="Not quite. Autocomplete is a suggestion feature; it is not automatically editing files and running checks.">
+  <p class="quiz-question">A suggestion appears as you type in an editor. What is it mostly doing?</p>
+  <div class="quiz-options">
+    <button type="button" data-answer="correct">Predicting likely text or code.</button>
+    <button type="button" data-answer="incorrect">Reading and editing your files.</button>
+    <button type="button" data-answer="incorrect">Running your test suite.</button>
+  </div>
+  <p class="quiz-feedback" data-quiz-feedback aria-live="polite"></p>
+  <button type="button" class="text-link" data-quiz-reset>Reset</button>
+</div>
+
+<div class="quiz" data-quiz data-correct-feedback="Correct. A chat assistant mainly produces text, such as an explanation or a draft." data-incorrect-feedback="Not quite. A chat assistant is mainly conversational; it does not necessarily change your project.">
+  <p class="quiz-question">You ask a chatbot to explain a code sample. What is it mainly doing?</p>
+  <div class="quiz-options">
+    <button type="button" data-answer="correct">Producing an explanation in chat.</button>
+    <button type="button" data-answer="incorrect">Applying a patch to your repository.</button>
+    <button type="button" data-answer="incorrect">Provisioning a cloud machine.</button>
+  </div>
+  <p class="quiz-feedback" data-quiz-feedback aria-live="polite"></p>
+  <button type="button" class="text-link" data-quiz-reset>Reset</button>
+</div>
+
+<div class="quiz" data-quiz data-correct-feedback="Correct. Reading, editing, and running checks are actions that can form an agent loop." data-incorrect-feedback="Not quite. An agent can take actions through tools. A single line suggestion is a different level of help.">
+  <p class="quiz-question">It reads a file, proposes a change, edits the file, and runs the tests. What is it doing?</p>
+  <div class="quiz-options">
+    <button type="button" data-answer="correct">Acting as an agent within a loop.</button>
+    <button type="button" data-answer="incorrect">Only completing the next line.</button>
+    <button type="button" data-answer="incorrect">Only formatting your code.</button>
+  </div>
+  <p class="quiz-feedback" data-quiz-feedback aria-live="polite"></p>
+  <button type="button" class="text-link" data-quiz-reset>Reset</button>
+</div>
+</section>
+
+<section id="try-it">
+<h2>Try it</h2>
+<div class="exercise">
+  <p class="exercise-kicker">Try it</p>
+  <h2>Write one agentic task</h2>
+  <p>Choose a small task you could imagine delegating. Write it in three lines:</p>
+  <ol>
+    <li><strong>Goal:</strong> one outcome you want.</li>
+    <li><strong>Context:</strong> what the agent needs to know.</li>
+    <li><strong>Done:</strong> how you would check it.</li>
+  </ol>
+  <p>Do not use real secrets or private data. If you are not using a tool yet, that is fine—the goal is to practice the shape of the request.</p>
+  <div class="note">
+    <span class="note-label">Reflect</span>
+    <p>What did you leave out? What would the agent guess wrong? What is the smallest first step?</p>
+  </div>
+</div>
+</section>
+
+<div class="takeaways">
+  <h2>Key takeaways</h2>
+  <ol>
+    <li>Autocomplete, chat assistants, and agents can overlap; the important question is what actions the tool can take.</li>
+    <li>Agentic coding is a loop of goals, actions, observations, and checks.</li>
+    <li>A clear scope and a real verification step matter more than a confident-sounding answer.</li>
+    <li>You stay accountable for the work.</li>
+  </ol>
+</div>
+        </div>
+        <aside class="lesson-aside" aria-label="Module navigation">
+          <h2>In this module</h2>
+          <ul>
+            <li><a href="#goals">What you’ll be able to do</a></li>
+            <li><a href="#three-kinds">Three kinds of help</a></li>
+            <li><a href="#agentic">What “agentic” means</a></li>
+            <li><a href="#example">A small example</a></li>
+            <li><a href="#limits">What it is not</a></li>
+            <li><a href="#quick-check">Quick check</a></li>
+            <li><a href="#try-it">Try it</a></li>
+          </ul>
+          <div class="note">
+            <span class="note-label">Keep this in mind</span>
+            <p>The agent is a tool, not an authority. You stay responsible for what ships.</p>
+          </div>
+          <p class="fine"><a href="../learn/index.html">All modules</a></p>
+        </aside>
+      </div>
+
+      <div class="pagination">
+        <a href="index.html">← Course overview</a>
+        <a href="02-how-agents-work.html">Module 02: How an agent works →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>The Agentic Coding Lab</strong>
+        <p>A student-made, interactive course about agentic coding with Hermes Agent and Codex.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="../learn/index.html">Learn</a>
+        <a href="../lab.html">Lab</a>
+        <a href="../tools.html">Tools</a>
+        <a href="../playbook.html">Playbook</a>
+        <a href="../glossary.html">Glossary</a>
+      </nav>
+      <div>
+        <p>Last verified: Dec 29, 2026.</p>
+        <p>Product details are general and change. Check official docs before relying on them.</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>Student-made educational project. Not official documentation for Hermes Agent or Codex. Not affiliated with Nous Research or OpenAI.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

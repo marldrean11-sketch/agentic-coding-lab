@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Learn to read diffs, run real checks, and treat an agent's summary as a claim rather than proof.">
+  <title>Check the work — The Agentic Coding Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2420'/%3E%3Cpath d='M20 40c0-8 6-14 14-14s14 6 14 14-6 14-14 14S20 48 20 40Z' fill='none' stroke='%23f3eee2' stroke-width='4'/%3E%3Cpath d='M42 40l8-8M42 24l8 8' fill='none' stroke='%23b94f35' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 12a7 7 0 0 1 12-4.5M19 12a7 7 0 0 1-12 4.5" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 3.5v4.2M16 16.3v4.2M16 7.7l-3.2 2.2M16 16.3l-3.2 2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Agentic Coding Lab
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../learn/index.html" aria-current="page">Learn</a>
+        <a href="../lab.html">Lab</a>
+        <a href="../tools.html">Tools</a>
+        <a href="../playbook.html">Playbook</a>
+        <a href="../glossary.html">Glossary</a>
+      </nav>
+      <a class="header-cta" href="../learn/index.html">Start learning</a>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile">
+          <a href="../learn/index.html">Course</a>
+          <a href="../lab.html">Lab</a>
+          <a href="../tools.html">Tools</a>
+          <a href="../playbook.html">Playbook</a>
+          <a href="../glossary.html">Glossary</a>
+          <a class="mobile-cta" href="../learn/index.html">Start learning</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+<div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+        <a href="../learn/index.html">Learn</a> <span aria-hidden="true">/</span>
+        Module 04
+      </nav>
+
+      <header class="lesson-header">
+        <p class="eyebrow">Module 04 / Learn</p>
+        <h1>Check the work</h1>
+        <p class="lede">Read the diff, run real checks, reproduce the behavior, and treat the agent’s summary as a claim—not proof.</p>
+        <div class="lesson-meta"><span>Verification</span><span>Some command-line comfort helps</span><span>Includes a diff review</span></div>
+      </header>
+
+      <div class="lesson-layout">
+        <div class="lesson-content">
+          <section id="goals">
+<h2>What you’ll be able to do</h2>
+<ul>
+  <li>Treat an agent’s summary as a claim, not proof.</li>
+  <li>Read a diff and identify what changed and why it matters.</li>
+  <li>Choose real checks: tests, manual reproduction, and edge cases.</li>
+</ul>
+</section>
+
+<section id="summary">
+<h2>The summary is not proof</h2>
+<p>An agent can summarize a change accurately and still be wrong about the result. It may miss an edge case, misunderstand the user’s goal, or run a test that does not cover the behavior. The summary is a helpful starting point; the diff and the checks are evidence.</p>
+<div class="note">
+  <span class="note-label">Useful habit</span>
+  <p>Ask: “What changed? How do I know it works? What could still be broken?” Then answer those questions from the code and the running app, not only from the chat.</p>
+</div>
+</section>
+
+<section id="diff">
+<h2>Read the diff</h2>
+<p>A diff shows additions and removals. Read it as a developer, not as a reader of a summary. Look for:</p>
+<ul>
+  <li>Files that changed: are they the ones you expected?</li>
+  <li>Additions that may be debug code, comments, or unrelated formatting.</li>
+  <li>Removals that may break an API, a feature, or a test.</li>
+  <li>Hardcoded values, secrets, or risky commands.</li>
+  <li>Error handling, validation, and edge cases.</li>
+</ul>
+<p>Small diffs are easier to review. If the diff is huge, ask the agent to explain the change or split the work. A huge diff is not automatically bad, but it raises the review cost.</p>
+</section>
+
+<section id="checks">
+<h2>Run real checks</h2>
+<ul>
+  <li><strong>Static checks:</strong> lint, formatter, type checks, or the project’s own commands.</li>
+  <li><strong>Automated tests:</strong> run the relevant tests. Check that they cover the new behavior, not just the old one.</li>
+  <li><strong>Manual reproduction:</strong> do the real workflow: submit the form, click the link, reload the page, use the keyboard.</li>
+  <li><strong>Edge cases:</strong> empty input, invalid input, large input, missing file, offline, or narrow screen.</li>
+  <li><strong>Surrounding behavior:</strong> does the change break a caller, a layout, or an existing feature?</li>
+</ul>
+<p>A passing test can still be a test of the wrong thing. A failing test can be an environment problem. Reproduce the behavior and understand the check.</p>
+</section>
+
+<section id="diff-review">
+<h2>Diff review exercise</h2>
+<div class="exercise">
+  <p class="exercise-kicker">Exercise</p>
+  <h2>What would you flag?</h2>
+  <p>This is an illustrative diff. Which issues would you flag before merging? Check the key issues; you can also note extra observations.</p>
+  <pre class="diff"><code><span class="added">+ const API_KEY = "EXAMPLE_KEY_123";</span>
++
++<span class="neutral">// new greeting helper</span>
++<span class="added">+ function greet(name) {</span>
++<span class="added">+  return "Hello " + name.toUpperCase();</span>
++<span class="added">+ }</span>
++
++<span class="added">+ test("greet", () => {</span>
++<span class="added">+  expect(true).toBe(true);</span>
++<span class="added">+ });</span></code></pre>
+  <form data-diff-review>
+    <div class="issue-list">
+      <label><input type="checkbox" value="secret" data-expected="true" data-label="Hardcoded/example API key"> <span><strong>Hardcoded/example API key</strong><span>It belongs in an environment/secret mechanism, not in source. This example is not a live secret.</span></span></label>
+      <label><input type="checkbox" value="validation" data-expected="true" data-label="Missing input validation"> <span><strong>Missing input validation</strong><span>`greet()` fails if `name` is null or undefined.</span></span></label>
+      <label><input type="checkbox" value="test" data-expected="true" data-label="Test does not cover the new behavior"> <span><strong>Test does not cover the new behavior</strong><span>The test asserts `true`; it never calls `greet`.</span></span></label>
+      <label><input type="checkbox" value="name" data-expected="false" data-label="Function name is unclear"> <span><strong>Function name is unclear</strong><span>`greet` is reasonably clear for this example.</span></span></label>
+      <label><input type="checkbox" value="format" data-expected="false" data-label="Formatting is broken"> <span><strong>Formatting is broken</strong><span>The example is small enough to read; formatting is not the main issue.</span></span></label>
+    </div>
+    <div class="coach-actions">
+      <button type="button" class="btn btn-primary small" data-diff-submit>Review my choices</button>
+      <button type="button" class="btn btn-ghost small" data-diff-reset>Reset</button>
+    </div>
+    <p class="quiz-feedback" data-diff-status aria-live="polite"></p>
+  </form>
+</div>
+</section>
+
+<section id="checklist">
+<h2>A review checklist</h2>
+<ul class="checklist">
+  <li>Does the diff touch only the intended files?</li>
+  <li>Does it solve the stated problem?</li>
+  <li>Are there new edge cases or broken callers?</li>
+  <li>Do the tests cover the new behavior?</li>
+  <li>Are there secrets, debug logs, or commented-out code?</li>
+  <li>Is the change reversible? Is there a branch or checkpoint?</li>
+  <li>Did I run the real workflow, not only the tests?</li>
+  <li>Would I be comfortable explaining every change to someone else?</li>
+</ul>
+</section>
+
+<section id="try-it">
+<h2>Try it</h2>
+<div class="exercise">
+  <p class="exercise-kicker">Try it</p>
+  <h2>Review a small change</h2>
+  <p>If you have a project, make one small change, then review it as if someone else wrote it. Read the diff first. Run the tests. Then reproduce the behavior manually.</p>
+  <p>Write three bullets: what changed, what you checked, and what you would still worry about.</p>
+</div>
+</section>
+
+<div class="takeaways">
+  <h2>Key takeaways</h2>
+  <ol>
+    <li>A summary is a claim; the diff and checks are evidence.</li>
+    <li>Review the change, not just the agent’s description of it.</li>
+    <li>Tests are useful, but they can be incomplete or wrong.</li>
+    <li>Manual reproduction and edge cases catch things tests may miss.</li>
+  </ol>
+</div>
+        </div>
+        <aside class="lesson-aside" aria-label="Module navigation">
+          <h2>In this module</h2>
+          <ul>
+            <li><a href="#goals">What you’ll be able to do</a></li>
+            <li><a href="#summary">The summary is not proof</a></li>
+            <li><a href="#diff">Read the diff</a></li>
+            <li><a href="#checks">Run real checks</a></li>
+            <li><a href="#diff-review">Diff review exercise</a></li>
+            <li><a href="#checklist">A review checklist</a></li>
+            <li><a href="#try-it">Try it</a></li>
+          </ul>
+          <div class="note">
+            <span class="note-label">Keep this in mind</span>
+            <p>The agent is a tool, not an authority. You stay responsible for what ships.</p>
+          </div>
+          <p class="fine"><a href="../learn/index.html">All modules</a></p>
+        </aside>
+      </div>
+
+      <div class="pagination">
+        <a href="03-direct-the-agent.html">← Module 03: Direct the agent</a>
+        <a href="05-stay-safe.html">Module 05: Stay safe →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>The Agentic Coding Lab</strong>
+        <p>A student-made, interactive course about agentic coding with Hermes Agent and Codex.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="../learn/index.html">Learn</a>
+        <a href="../lab.html">Lab</a>
+        <a href="../tools.html">Tools</a>
+        <a href="../playbook.html">Playbook</a>
+        <a href="../glossary.html">Glossary</a>
+      </nav>
+      <div>
+        <p>Last verified: Dec 29, 2026.</p>
+        <p>Product details are general and change. Check official docs before relying on them.</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>Student-made educational project. Not official documentation for Hermes Agent or Codex. Not affiliated with Nous Research or OpenAI.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

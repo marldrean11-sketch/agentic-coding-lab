@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="An interactive, beginner-to-intermediate course about agentic coding with Hermes Agent and Codex.">
+  <title>The Agentic Coding Lab — Interactive Course</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2420'/%3E%3Cpath d='M20 40c0-8 6-14 14-14s14 6 14 14-6 14-14 14S20 48 20 40Z' fill='none' stroke='%23f3eee2' stroke-width='4'/%3E%3Cpath d='M42 40l8-8M42 24l8 8' fill='none' stroke='%23b94f35' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 12a7 7 0 0 1 12-4.5M19 12a7 7 0 0 1-12 4.5" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 3.5v4.2M16 16.3v4.2M16 7.7l-3.2 2.2M16 16.3l-3.2 2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Agentic Coding Lab
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./learn/index.html">Learn</a>
+        <a href="./lab.html">Lab</a>
+        <a href="./tools.html">Tools</a>
+        <a href="./playbook.html">Playbook</a>
+        <a href="./glossary.html">Glossary</a>
+      </nav>
+      <a class="header-cta" href="./learn/index.html">Start learning</a>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile">
+          <a href="./learn/index.html">Course</a>
+          <a href="./lab.html">Lab</a>
+          <a href="./tools.html">Tools</a>
+          <a href="./playbook.html">Playbook</a>
+          <a href="./glossary.html">Glossary</a>
+          <a class="mobile-cta" href="./learn/index.html">Start learning</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">An interactive course · Beginner to intermediate</p>
+      <h1>Learn to code with an agent—without outsourcing your brain.</h1>
+      <p class="lede">A hands-on guide to agentic coding with Hermes Agent and Codex. Learn how agents work, how to direct them, and how to verify what they actually do.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="learn/01-what-is-agentic-coding.html">Start Module 01</a>
+        <a class="btn btn-ghost" href="#loop">Explore the agent loop</a>
+      </div>
+      <p class="fine">A student-made educational project · Not official documentation for Hermes Agent or Codex.</p>
+    </div>
+
+    <div class="hero-visual">
+      <div class="loop-card">
+        <div class="loop-card-head">
+          <span>The core loop</span>
+          <span class="status-pill">Human in the loop</span>
+        </div>
+        <ol class="loop-bars">
+          <li class="is-active">
+            <span class="loop-num">01</span>
+            <span class="loop-bar-copy"><strong>Prompt</strong><small>Goal, context, constraints</small></span>
+          </li>
+          <li>
+            <span class="loop-num">02</span>
+            <span class="loop-bar-copy"><strong>Plan</strong><small>Scope, permissions, risk</small></span>
+          </li>
+          <li>
+            <span class="loop-num">03</span>
+            <span class="loop-bar-copy"><strong>Patch</strong><small>Edits and tool use</small></span>
+          </li>
+          <li>
+            <span class="loop-num">04</span>
+            <span class="loop-bar-copy"><strong>Prove</strong><small>Tests, diff, reproduction</small></span>
+          </li>
+        </ol>
+        <div class="loop-return" aria-hidden="true">
+          <span>Prove</span>
+          <svg viewBox="0 0 48 14" fill="none">
+            <path d="M2 7h42M34 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Prompt</span>
+        </div>
+        <p class="loop-note">The agent acts. You check. The loop repeats when the work isn’t done.</p>
+      </div>
+      <p class="visual-caption">One small task, four moves, one human decision at a time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What this is</p>
+      <h2>A practical course in working with AI coding agents.</h2>
+      <p class="section-lede">This is not a list of tricks. It is a workflow for getting useful help from an agent while keeping your judgment, your code, and your accountability intact.</p>
+    </div>
+    <div class="prose" style="max-width: 84ch;">
+      <p>Agentic coding means using an AI agent to help you plan, inspect, edit, run, and debug software. The agent can do more than complete a line of code or answer a question: it can use tools, work inside a project, and iterate when something fails. That makes it useful, and it makes supervision essential.</p>
+      <h3>Who it’s for</h3>
+      <ul>
+        <li>Beginners who are learning to code and want to use AI without copying code they don’t understand.</li>
+        <li>Intermediate developers who want a repeatable workflow for reviewing agent changes.</li>
+        <li>Students who need to finish a small project and understand what they submitted.</li>
+      </ul>
+      <h3>What you’ll need</h3>
+      <ul>
+        <li>A computer and a browser.</li>
+        <li>A code editor. VS Code is a good default, but any editor works.</li>
+        <li>A project folder. You can start with a single static HTML file.</li>
+        <li>Optional: Git/GitHub and access to an agent if you want to try the tools. You can read the concepts without either.</li>
+      </ul>
+      <p>The course uses English. It is aimed at beginner-to-intermediate learners, and it avoids assuming prior experience with AI agents.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="loop">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Interactive / 01</p>
+      <h2>See one small task move through the loop.</h2>
+      <p class="section-lede"><strong>Toy task:</strong> add a dark-mode toggle to a static study page. This is an illustrative example, not a real agent run.</p>
+    </div>
+
+    <div class="loop-lab" data-loop>
+      <div class="loop-steps" role="group" aria-label="Agent loop stages">
+        <button type="button" class="loop-step is-active" data-loop-step="0" aria-pressed="true">
+          <span class="loop-num">01</span>
+          <span class="loop-label">Prompt</span>
+          <span class="loop-desc">One clear change.</span>
+        </button>
+        <button type="button" class="loop-step" data-loop-step="1" aria-pressed="false">
+          <span class="loop-num">02</span>
+          <span class="loop-label">Plan</span>
+          <span class="loop-desc">Scope and permissions.</span>
+        </button>
+        <button type="button" class="loop-step" data-loop-step="2" aria-pressed="false">
+          <span class="loop-num">03</span>
+          <span class="loop-label">Patch</span>
+          <span class="loop-desc">Edits and tool use.</span>
+        </button>
+        <button type="button" class="loop-step" data-loop-step="3" aria-pressed="false">
+          <span class="loop-num">04</span>
+          <span class="loop-label">Prove</span>
+          <span class="loop-desc">Check and repeat.</span>
+        </button>
+      </div>
+
+      <div class="loop-stage" aria-live="polite">
+        <p class="stage-kicker" data-stage-kicker>Step 1 of 4</p>
+        <h3 data-stage-title>Prompt</h3>
+        <div class="stage-grid">
+          <div>
+            <h4>What you give the agent</h4>
+            <p data-stage-input></p>
+          </div>
+          <div>
+            <h4>What the agent does</h4>
+            <p data-stage-action></p>
+          </div>
+          <div>
+            <h4>What you check</h4>
+            <p data-stage-check></p>
+          </div>
+        </div>
+        <p class="iteration-note" data-iteration-note hidden></p>
+      </div>
+
+      <div class="loop-controls">
+        <button type="button" class="btn btn-ghost small" data-loop-prev>Previous</button>
+        <button type="button" class="btn btn-primary small" data-loop-next>Next step</button>
+        <button type="button" class="btn btn-ghost small" data-loop-play>Play loop</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Course</p>
+      <h2>Six short modules, one practical habit.</h2>
+      <p class="section-lede">Start with Module 01. Each module combines a short explanation, an example, and a small exercise. Use the Playbook when you need a checklist.</p>
+    </div>
+    <div class="module-list">
+        <a class="module-row" href="learn/01-what-is-agentic-coding.html">
+          <span class="module-num">01</span>
+          <div>
+            <h2 class="module-title">What is agentic coding?</h2>
+            <p>Learn the difference between autocomplete, a chat assistant, and an agent—and why the loop changes how you work.</p>
+          </div>
+          <span class="module-tag">Start here</span>
+        </a>
+        <a class="module-row" href="learn/02-how-agents-work.html">
+          <span class="module-num">02</span>
+          <div>
+            <h2 class="module-title">How an agent works</h2>
+            <p>Explore the model, context, tools, permissions, and the failure modes that come with giving an agent access to a project.</p>
+          </div>
+          <span class="module-tag">Concepts</span>
+        </a>
+        <a class="module-row" href="learn/03-direct-the-agent.html">
+          <span class="module-num">03</span>
+          <div>
+            <h2 class="module-title">Direct the agent</h2>
+            <p>Write clearer requests, choose useful context, set constraints, and define what “done” means before the agent starts.</p>
+          </div>
+          <span class="module-tag">Prompting</span>
+        </a>
+        <a class="module-row" href="learn/04-check-the-work.html">
+          <span class="module-num">04</span>
+          <div>
+            <h2 class="module-title">Check the work</h2>
+            <p>Read the diff, run real checks, reproduce the behavior, and treat the agent’s summary as a claim—not proof.</p>
+          </div>
+          <span class="module-tag">Verification</span>
+        </a>
+        <a class="module-row" href="learn/05-stay-safe.html">
+          <span class="module-num">05</span>
+          <div>
+            <h2 class="module-title">Stay safe</h2>
+            <p>Use least privilege, protect secrets, work reversibly with Git, and decide when to approve, ask, or block.</p>
+          </div>
+          <span class="module-tag">Safety</span>
+        </a>
+        <a class="module-row" href="learn/06-build-something-small.html">
+          <span class="module-num">06</span>
+          <div>
+            <h2 class="module-title">Build something small</h2>
+            <p>Run the full loop on a small portfolio feature, then document what you asked, what changed, and what you verified.</p>
+          </div>
+          <span class="module-tag">Capstone</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<section class="section tools-section" id="tools">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Tools</p>
+      <h2>Two agents, two ecosystems.</h2>
+      <p class="section-lede">This course uses Hermes Agent and Codex as examples. The workflow matters more than the brand.</p>
+    </div>
+    <div class="tool-grid">
+      <article class="tool">
+        <p class="tool-label">Hermes Agent</p>
+        <h3>Open-source and customizable</h3>
+        <p>Hermes Agent is an open-source agent from Nous Research. It can run in several surfaces and is designed to be customized, with tools, memory, and skills depending on the setup. The open-source version is MIT-licensed; hosted plans and model access are separate.</p>
+        <a class="text-link" href="https://hermesagent.com/" target="_blank" rel="noreferrer">Official Hermes site <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="tool">
+        <p class="tool-label">Codex</p>
+        <h3>OpenAI’s terminal coding agent</h3>
+        <p>Codex is OpenAI’s coding agent. The CLI is terminal-first and can work inside a repository: inspect files, make changes, run commands, and help with reviews, with permission and sandbox controls. Other surfaces may offer different workflows.</p>
+        <a class="text-link" href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noreferrer">Official Codex CLI docs <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+    <p class="fine" style="margin-top: 20px;">Not a ranking. Different tools, ecosystems, and feature sets. Demo date: Dec 29, 2026; specific details will be checked against official docs before publication.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Practice</p>
+      <h2>Take it off the page.</h2>
+      <p class="section-lede">The course explains the workflow. The Lab gives you more reps, and the Playbook gives you the checklists you’ll actually use.</p>
+    </div>
+    <div class="playbook-grid">
+      <div class="playbook-card">
+        <h2>Practice Lab</h2>
+        <p>Try the prompt coach, context triage, and prompt-repair examples. These are practice exercises, not a substitute for using a real tool on a real project.</p>
+        <a class="btn btn-ghost small" href="lab.html">Open the Lab</a>
+      </div>
+      <div class="playbook-card">
+        <h2>Playbook</h2>
+        <p>Copyable prompt templates and pre-flight, review, and safety checklists. Keep one beside you while you work.</p>
+        <a class="btn btn-ghost small" href="playbook.html">Open the Playbook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="note">
+      <span class="note-label">A note on trust</span>
+      <p>This is a student-made educational project, not official documentation. It is not affiliated with Nous Research or OpenAI. Product details are general and change; check official docs before relying on them. If this guide conflicts with the official docs, follow the docs.</p>
+    </div>
+    <div class="note note-warning">
+      <span class="note-label">Academic integrity</span>
+      <p>Follow your school’s rules. Use AI as a learning aid, disclose it where required, and do not submit unreviewed agent output as your own. You are responsible for the code you submit.</p>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>The Agentic Coding Lab</strong>
+        <p>A student-made, interactive course about agentic coding with Hermes Agent and Codex.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="./index.html">Home</a>
+        <a href="./learn/index.html">Learn</a>
+        <a href="./lab.html">Lab</a>
+        <a href="./tools.html">Tools</a>
+        <a href="./playbook.html">Playbook</a>
+        <a href="./glossary.html">Glossary</a>
+      </nav>
+      <div>
+        <p>Last verified: Dec 29, 2026.</p>
+        <p>Product details are general and change. Check official docs before relying on them.</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>Student-made educational project. Not official documentation for Hermes Agent or Codex. Not affiliated with Nous Research or OpenAI.</p>
+    </div>
+  </footer>
+
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>

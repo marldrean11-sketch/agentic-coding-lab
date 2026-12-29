@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Explore the model, context, tools, loop, permissions, and common failure modes of an AI agent.">
+  <title>How an agent works — The Agentic Coding Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2420'/%3E%3Cpath d='M20 40c0-8 6-14 14-14s14 6 14 14-6 14-14 14S20 48 20 40Z' fill='none' stroke='%23f3eee2' stroke-width='4'/%3E%3Cpath d='M42 40l8-8M42 24l8 8' fill='none' stroke='%23b94f35' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 12a7 7 0 0 1 12-4.5M19 12a7 7 0 0 1-12 4.5" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 3.5v4.2M16 16.3v4.2M16 7.7l-3.2 2.2M16 16.3l-3.2 2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Agentic Coding Lab
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../learn/index.html" aria-current="page">Learn</a>
+        <a href="../lab.html">Lab</a>
+        <a href="../tools.html">Tools</a>
+        <a href="../playbook.html">Playbook</a>
+        <a href="../glossary.html">Glossary</a>
+      </nav>
+      <a class="header-cta" href="../learn/index.html">Start learning</a>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile">
+          <a href="../learn/index.html">Course</a>
+          <a href="../lab.html">Lab</a>
+          <a href="../tools.html">Tools</a>
+          <a href="../playbook.html">Playbook</a>
+          <a href="../glossary.html">Glossary</a>
+          <a class="mobile-cta" href="../learn/index.html">Start learning</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+<div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+        <a href="../learn/index.html">Learn</a> <span aria-hidden="true">/</span>
+        Module 02
+      </nav>
+
+      <header class="lesson-header">
+        <p class="eyebrow">Module 02 / Learn</p>
+        <h1>How an agent works</h1>
+        <p class="lede">Explore the model, context, tools, permissions, and the failure modes that come with giving an agent access to a project.</p>
+        <div class="lesson-meta"><span>Concepts</span><span>No prior AI experience</span><span>Includes a quick check</span></div>
+      </header>
+
+      <div class="lesson-layout">
+        <div class="lesson-content">
+          <section id="goals">
+<h2>What you’ll be able to do</h2>
+<ul>
+  <li>Describe the main parts of an agent: model, context, tools, loop, and permissions.</li>
+  <li>Explain why context and access control matter.</li>
+  <li>Recognize common failure modes and a sensible next check.</li>
+</ul>
+</section>
+
+<section id="short">
+<h2>The short version</h2>
+<div class="note">
+  <span class="note-label">The short version</span>
+  <p>An agent is a loop around a model. The model helps decide what to do or say; the runtime handles tools, permissions, and the working context. The agent acts, observes, and adjusts. You provide the goal and stay responsible for the result.</p>
+</div>
+</section>
+
+<section id="pieces">
+<h2>The pieces</h2>
+<ul>
+  <li><strong>Model:</strong> the AI system that helps generate or analyze content. It does not directly know what files exist unless the runtime gives it that context.</li>
+  <li><strong>Context:</strong> the information available at a moment—instructions, the request, files, tool outputs, and relevant history. More context is not automatically better; relevance and privacy matter.</li>
+  <li><strong>Tools:</strong> capabilities the agent can use, such as reading a file, searching, running a command, or editing a file. Each tool has a scope and often a permission check.</li>
+  <li><strong>Runtime:</strong> the program that runs the agent, handles tool calls, and enforces boundaries. It is where permissions and sandboxes usually live.</li>
+  <li><strong>Loop:</strong> the cycle of planning, acting, observing, and adjusting. It may repeat several times.</li>
+  <li><strong>Permissions:</strong> the rules that decide what the agent can do. Read-only, workspace-write, and broader access are different levels of risk.</li>
+</ul>
+</section>
+
+<section id="loop">
+<h2>The loop</h2>
+<ol class="steps">
+  <li data-step="01"><strong>Plan:</strong> interpret the goal and decide a first approach. Ask for clarification when the request is too ambiguous.</li>
+  <li data-step="02"><strong>Act:</strong> use a tool or edit a file, subject to permissions.</li>
+  <li data-step="03"><strong>Observe:</strong> read the output, error, test result, or file state.</li>
+  <li data-step="04"><strong>Adjust:</strong> continue, fix, or ask the human. Repeat until the goal is met or you stop.</li>
+</ol>
+<p>A useful agent does not just “keep going.” It should have stopping conditions and a reason to ask for help. A loop that repeats without new information is not progress.</p>
+</section>
+
+<section id="failures">
+<h2>When it goes wrong</h2>
+<ul>
+  <li><strong>Wrong file:</strong> the agent edits something plausible but not the file that controls the behavior.</li>
+  <li><strong>Invented API:</strong> it uses a function, flag, or library that does not exist or has changed.</li>
+  <li><strong>Unrelated diff:</strong> it fixes the symptom and also reformats or rewrites unrelated code.</li>
+  <li><strong>Test blind spot:</strong> the tests pass because they do not cover the real workflow.</li>
+  <li><strong>Over-engineering:</strong> it adds abstractions or dependencies to solve a small problem.</li>
+  <li><strong>Irreversible action:</strong> it runs something destructive or pushes somewhere it should not.</li>
+  <li><strong>Loop without progress:</strong> it retries the same failing approach with little new information.</li>
+</ul>
+<div class="note note-warning">
+  <span class="note-label">Design implication</span>
+  <p>Most of these are caught by review, small steps, real checks, and permissions—not by asking the agent to “be careful.” Build the guardrails into the workflow.</p>
+</div>
+</section>
+
+<section id="context">
+<h2>Context triage</h2>
+<p>Give the agent what it needs, not everything you have. For a bug, a useful context set might be the README, the relevant source file, and the actual error message. Avoid a full repository dump, secrets, and unrelated personal notes.</p>
+<div class="note">
+  <span class="note-label">Good context</span>
+  <p>Relevant file, exact error or expected behavior, project conventions, and the constraint that matters. <strong>Bad context:</strong> `.env` contents, an entire repo pasted into chat, or unrelated personal data.</p>
+</div>
+</section>
+
+<section id="quick-check">
+<h2>Quick check</h2>
+
+<div class="quiz" data-quiz data-correct-feedback="Correct. The runtime is usually where tool calls and permissions are handled." data-incorrect-feedback="Not quite. The model helps produce decisions or text; the runtime often handles tools and permissions.">
+  <p class="quiz-question">Which part usually decides whether a tool call is allowed?</p>
+  <div class="quiz-options">
+    <button type="button" data-answer="correct">The agent runtime and its permission rules.</button>
+    <button type="button" data-answer="incorrect">The model’s confidence score.</button>
+    <button type="button" data-answer="incorrect">The font size of the prompt.</button>
+  </div>
+  <p class="quiz-feedback" data-quiz-feedback aria-live="polite"></p>
+  <button type="button" class="text-link" data-quiz-reset>Reset</button>
+</div>
+
+<div class="quiz" data-quiz data-correct-feedback="Correct. A passing test can still miss the real workflow or an important edge case." data-incorrect-feedback="Not quite. Tests are evidence, but they can be incomplete or assert the wrong thing.">
+  <p class="quiz-question">The agent says all tests pass, but the feature still does not work. What is a reasonable next step?</p>
+  <div class="quiz-options">
+    <button type="button" data-answer="correct">Reproduce the real workflow and check what the tests do or do not cover.</button>
+    <button type="button" data-answer="incorrect">Assume the tests are wrong and delete them.</button>
+    <button type="button" data-answer="incorrect">Ask the agent to sound more confident.</button>
+  </div>
+  <p class="quiz-feedback" data-quiz-feedback aria-live="polite"></p>
+  <button type="button" class="text-link" data-quiz-reset>Reset</button>
+</div>
+
+<div class="quiz" data-quiz data-correct-feedback="Correct. A loop should have a reason to continue and a reason to stop or ask." data-incorrect-feedback="Not quite. A loop without new information or a stopping condition can spin.">
+  <p class="quiz-question">Why is an endless loop a problem?</p>
+  <div class="quiz-options">
+    <button type="button" data-answer="correct">It can consume time without producing verified progress.</button>
+    <button type="button" data-answer="incorrect">It always deletes your files.</button>
+    <button type="button" data-answer="incorrect">It makes the code impossible to read.</button>
+  </div>
+  <p class="quiz-feedback" data-quiz-feedback aria-live="polite"></p>
+  <button type="button" class="text-link" data-quiz-reset>Reset</button>
+</div>
+</section>
+
+<section id="try-it">
+<h2>Try it</h2>
+<div class="exercise">
+  <p class="exercise-kicker">Try it</p>
+  <h2>Trace one task</h2>
+  <p>Pick a simple task, such as adding a link to a page. Write down:</p>
+  <ol>
+    <li>What the agent would need to know.</li>
+    <li>Which tool calls it might make.</li>
+    <li>What permission it would need.</li>
+    <li>How you would prove the result.</li>
+    <li>One failure mode and a guardrail.</li>
+  </ol>
+  <p>If you are using an agent, start with a read-only or small-write task. If you are not, the exercise is still useful as a mental model.</p>
+</div>
+</section>
+
+<div class="takeaways">
+  <h2>Key takeaways</h2>
+  <ol>
+    <li>An agent is a loop around a model, with tools, context, and permissions.</li>
+    <li>Context should be relevant and safe; more is not always better.</li>
+    <li>Failures are expected. The workflow should make them visible and recoverable.</li>
+    <li>Permissions and stopping conditions are part of the design.</li>
+  </ol>
+</div>
+        </div>
+        <aside class="lesson-aside" aria-label="Module navigation">
+          <h2>In this module</h2>
+          <ul>
+            <li><a href="#goals">What you’ll be able to do</a></li>
+            <li><a href="#short">The short version</a></li>
+            <li><a href="#pieces">The pieces</a></li>
+            <li><a href="#loop">The loop</a></li>
+            <li><a href="#failures">When it goes wrong</a></li>
+            <li><a href="#context">Context triage</a></li>
+            <li><a href="#quick-check">Quick check</a></li>
+            <li><a href="#try-it">Try it</a></li>
+          </ul>
+          <div class="note">
+            <span class="note-label">Keep this in mind</span>
+            <p>The agent is a tool, not an authority. You stay responsible for what ships.</p>
+          </div>
+          <p class="fine"><a href="../learn/index.html">All modules</a></p>
+        </aside>
+      </div>
+
+      <div class="pagination">
+        <a href="01-what-is-agentic-coding.html">← Module 01: What is agentic coding?</a>
+        <a href="03-direct-the-agent.html">Module 03: Direct the agent →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>The Agentic Coding Lab</strong>
+        <p>A student-made, interactive course about agentic coding with Hermes Agent and Codex.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="../learn/index.html">Learn</a>
+        <a href="../lab.html">Lab</a>
+        <a href="../tools.html">Tools</a>
+        <a href="../playbook.html">Playbook</a>
+        <a href="../glossary.html">Glossary</a>
+      </nav>
+      <div>
+        <p>Last verified: Dec 29, 2026.</p>
+        <p>Product details are general and change. Check official docs before relying on them.</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>Student-made educational project. Not official documentation for Hermes Agent or Codex. Not affiliated with Nous Research or OpenAI.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

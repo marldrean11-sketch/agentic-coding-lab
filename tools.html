@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A high-level comparison of Hermes Agent and Codex for agentic coding.">
+  <title>Tools — The Agentic Coding Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2420'/%3E%3Cpath d='M20 40c0-8 6-14 14-14s14 6 14 14-6 14-14 14S20 48 20 40Z' fill='none' stroke='%23f3eee2' stroke-width='4'/%3E%3Cpath d='M42 40l8-8M42 24l8 8' fill='none' stroke='%23b94f35' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 12a7 7 0 0 1 12-4.5M19 12a7 7 0 0 1-12 4.5" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 3.5v4.2M16 16.3v4.2M16 7.7l-3.2 2.2M16 16.3l-3.2 2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Agentic Coding Lab
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./learn/index.html">Learn</a>
+        <a href="./lab.html">Lab</a>
+        <a href="./tools.html" aria-current="page">Tools</a>
+        <a href="./playbook.html">Playbook</a>
+        <a href="./glossary.html">Glossary</a>
+      </nav>
+      <a class="header-cta" href="./learn/index.html">Start learning</a>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile">
+          <a href="./learn/index.html">Course</a>
+          <a href="./lab.html">Lab</a>
+          <a href="./tools.html">Tools</a>
+          <a href="./playbook.html">Playbook</a>
+          <a href="./glossary.html">Glossary</a>
+          <a class="mobile-cta" href="./learn/index.html">Start learning</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="page-header">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> <span aria-hidden="true">/</span> Tools
+    </nav>
+    <p class="eyebrow">Tools</p>
+    <h1>Two agents, two ecosystems.</h1>
+    <p class="lede">Hermes Agent and Codex are both AI coding agents, but they come from different ecosystems and expose different workflows. Use the comparison to decide what fits your task, your access, and your risk tolerance.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="learn/01-what-is-agentic-coding.html">Start with the concepts</a>
+      <a class="btn btn-ghost" href="#comparison">Compare the tools</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">At a glance</p>
+      <h2>What each one is.</h2>
+    </div>
+    <div class="tool-grid">
+      <article class="tool">
+        <p class="tool-label">Hermes Agent</p>
+        <h3>Open-source and customizable</h3>
+        <p>Hermes Agent is an open-source agent from Nous Research. The official site describes it as a self-improving agent that can run across several surfaces, with persistent memory, skills, automation, delegation, and sandboxing depending on the setup. The open-source version is MIT-licensed; hosted plans and model access are separate.</p>
+        <a class="text-link" href="https://hermesagent.com/" target="_blank" rel="noreferrer">Official Hermes site <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="tool">
+        <p class="tool-label">Codex</p>
+        <h3>OpenAI’s terminal coding agent</h3>
+        <p>Codex is OpenAI’s coding agent. The CLI is terminal-first and can inspect a repository, make changes, run commands, and help with reviews. It has permission and sandbox controls, and it can be used interactively or in scripted/automated workflows. Other surfaces may offer different workflows.</p>
+        <a class="text-link" href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noreferrer">Official Codex CLI docs <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="comparison">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Comparison</p>
+      <h2>Compare on the things you’ll actually feel.</h2>
+      <p class="section-lede">This is a high-level comparison, not a feature-complete audit. Check the current official docs and plan pages before you rely on any specific capability.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption class="visually-hidden">High-level comparison of Hermes Agent and Codex</caption>
+        <thead>
+          <tr>
+            <th scope="col">Question</th>
+            <th scope="col">Hermes Agent</th>
+            <th scope="col">Codex</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Who makes it?</th>
+            <td>Nous Research; open-source under MIT, with hosted/paid options.</td>
+            <td>OpenAI; commercial product with different access options.</td>
+          </tr>
+          <tr>
+            <th scope="row">Where does it run?</th>
+            <td>Multiple surfaces, including web, desktop, mobile, and CLI, depending on the setup/plan.</td>
+            <td>The CLI is terminal-first; other surfaces may offer different workflows.</td>
+          </tr>
+          <tr>
+            <th scope="row">What is it good for?</th>
+            <td>General agentic work, automation, multi-surface access, and customization depending on the setup.</td>
+            <td>Coding and repository work: inspecting files, editing, running commands, and reviews.</td>
+          </tr>
+          <tr>
+            <th scope="row">How customizable is it?</th>
+            <td>Designed around customization, skills, memory, and extensions depending on the setup.</td>
+            <td>Skills, plugins, MCP, commands, and automation depending on the surface and configuration.</td>
+          </tr>
+          <tr>
+            <th scope="row">Permissions and isolation?</th>
+            <td>Depends on the runtime and configuration; use least privilege and check the sandbox/approval options.</td>
+            <td>Permission and sandbox controls are part of the workflow; choose the least access that fits the task.</td>
+          </tr>
+          <tr>
+            <th scope="row">What should I verify?</th>
+            <td colspan="2">Current docs, plan limits, data handling, model/version behavior, approval prompts, and what the tool can access in your environment.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-head">
+      <p class="eyebrow">How to choose</p>
+      <h2>Start with the task, not the brand.</h2>
+    </div>
+    <ol class="steps">
+      <li data-step="01"><strong>Name the task.</strong> Is it a one-off explanation, a small repo change, a repeated workflow, or an automation?</li>
+      <li data-step="02"><strong>Check access and cost.</strong> Do you have a plan, account, or environment that supports the workflow you need?</li>
+      <li data-step="03"><strong>Check the access boundary.</strong> What files, commands, and network access can it use? Can you keep it read-only when that is enough?</li>
+      <li data-step="04"><strong>Try a tiny task.</strong> Use the same small task in both tools if you can. Compare the diff, the explanations, and how easy it is to review.</li>
+      <li data-step="05"><strong>Pick the one that fits the workflow.</strong> The best tool is the one you can supervise, review, and recover from.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Before you rely on it</p>
+      <h2>Verify the edges.</h2>
+    </div>
+    <ul class="checklist">
+      <li>What can the agent read, write, and execute in your environment?</li>
+      <li>What approval prompts or sandbox boundaries apply?</li>
+      <li>What data is sent to a model provider, and what is the retention policy?</li>
+      <li>Which model/version is active, and how do you change or check it?</li>
+      <li>What happens when the task is ambiguous, the context is missing, or the tool fails?</li>
+      <li>How do you review the diff, run checks, and recover if something goes wrong?</li>
+    </ul>
+    <div class="note">
+      <span class="note-label">Official sources</span>
+      <p><a href="https://hermesagent.com/" target="_blank" rel="noreferrer">Hermes Agent official site</a> · <a href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noreferrer">Codex CLI docs</a> · <a href="https://learn.chatgpt.com/docs/developer-commands" target="_blank" rel="noreferrer">Codex developer commands</a></p>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>The Agentic Coding Lab</strong>
+        <p>A student-made, interactive course about agentic coding with Hermes Agent and Codex.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="./index.html">Home</a>
+        <a href="./learn/index.html">Learn</a>
+        <a href="./lab.html">Lab</a>
+        <a href="./tools.html">Tools</a>
+        <a href="./playbook.html">Playbook</a>
+        <a href="./glossary.html">Glossary</a>
+      </nav>
+      <div>
+        <p>Last verified: Dec 29, 2026.</p>
+        <p>Product details are general and change. Check official docs before relying on them.</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>Student-made educational project. Not official documentation for Hermes Agent or Codex. Not affiliated with Nous Research or OpenAI.</p>
+    </div>
+  </footer>
+
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>

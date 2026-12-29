@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Prompt templates and pre-flight, review, and safety checklists.">
+  <title>Playbook — The Agentic Coding Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2420'/%3E%3Cpath d='M20 40c0-8 6-14 14-14s14 6 14 14-6 14-14 14S20 48 20 40Z' fill='none' stroke='%23f3eee2' stroke-width='4'/%3E%3Cpath d='M42 40l8-8M42 24l8 8' fill='none' stroke='%23b94f35' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 12a7 7 0 0 1 12-4.5M19 12a7 7 0 0 1-12 4.5" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 3.5v4.2M16 16.3v4.2M16 7.7l-3.2 2.2M16 16.3l-3.2 2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Agentic Coding Lab
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./learn/index.html">Learn</a>
+        <a href="./lab.html">Lab</a>
+        <a href="./tools.html">Tools</a>
+        <a href="./playbook.html" aria-current="page">Playbook</a>
+        <a href="./glossary.html">Glossary</a>
+      </nav>
+      <a class="header-cta" href="./learn/index.html">Start learning</a>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile">
+          <a href="./learn/index.html">Course</a>
+          <a href="./lab.html">Lab</a>
+          <a href="./tools.html">Tools</a>
+          <a href="./playbook.html">Playbook</a>
+          <a href="./glossary.html">Glossary</a>
+          <a class="mobile-cta" href="./learn/index.html">Start learning</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="page-header">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> <span aria-hidden="true">/</span> Playbook
+    </nav>
+    <p class="eyebrow">Reference</p>
+    <h1>Keep the workflow beside you.</h1>
+    <p class="lede">Copy the prompt template. Run the pre-flight check. Read the diff. Use the safety check before the agent touches anything important.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn btn-primary" data-print>Print this page</button>
+      <a class="btn btn-ghost" href="learn/04-check-the-work.html">Review the work</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="playbook-grid">
+      <article class="playbook-card">
+        <h2>Prompt template</h2>
+        <p>Use this as a starting point, not a form to fill in blindly.</p>
+        <pre id="prompt-template"><code>Task: &lt;one outcome&gt;
+
+Context:
+- Project/files:
+- Error or expected behavior:
+- How to run it:
+
+Constraints:
+- Scope:
+- Do not change:
+- Dependencies/style:
+
+Definition of done:
+- Check 1:
+- Check 2:
+
+Optional example:
+-</code></pre>
+        <div class="copy-row">
+          <span class="fine">Copy the template</span>
+          <button type="button" class="btn btn-ghost small" data-copy-target="#prompt-template">Copy</button>
+        </div>
+      </article>
+
+      <article class="playbook-card">
+        <h2>Pre-flight</h2>
+        <ul class="checklist">
+          <li>Is the goal one outcome?</li>
+          <li>Do I have the relevant context?</li>
+          <li>Is the scope small and reversible?</li>
+          <li>Do I know what the agent can access?</li>
+          <li>Is there a branch, checkpoint, or backup?</li>
+          <li>Is the success criterion testable?</li>
+          <li>Are secrets out of the prompt?</li>
+        </ul>
+      </article>
+
+      <article class="playbook-card">
+        <h2>Review</h2>
+        <ul class="checklist">
+          <li>Read the diff before reading the summary.</li>
+          <li>Does it change only what was asked?</li>
+          <li>Do the tests cover the new behavior?</li>
+          <li>Did I reproduce the original issue?</li>
+          <li>Are there edge cases or broken callers?</li>
+          <li>Any secrets, debug code, or unrelated edits?</li>
+          <li>Do I need to run the app manually?</li>
+        </ul>
+      </article>
+
+      <article class="playbook-card">
+        <h2>Safety</h2>
+        <ul class="checklist">
+          <li>Is this read-only, workspace-write, or something riskier?</li>
+          <li>Is this command reversible?</li>
+          <li>Is there a backup or clean working tree?</li>
+          <li>Am I touching .env, credentials, or personal data?</li>
+          <li>Would a force-push or reset affect others?</li>
+          <li>Can I explain every change before I commit it?</li>
+        </ul>
+      </article>
+
+      <article class="playbook-card">
+        <h2>After the work</h2>
+        <ul class="checklist">
+          <li>Does the app work in the real flow, not just the test?</li>
+          <li>Did I check accessibility, performance, or security where relevant?</li>
+          <li>Are the commit messages and notes clear?</li>
+          <li>What would I do differently next time?</li>
+          <li>What should I document for the next person?</li>
+        </ul>
+      </article>
+
+      <article class="playbook-card">
+        <h2>Reflection</h2>
+        <p>Answer in a few sentences:</p>
+        <p>What did the agent do well? What did it miss? What did I verify? What would I scope differently next time?</p>
+      </article>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>The Agentic Coding Lab</strong>
+        <p>A student-made, interactive course about agentic coding with Hermes Agent and Codex.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="./index.html">Home</a>
+        <a href="./learn/index.html">Learn</a>
+        <a href="./lab.html">Lab</a>
+        <a href="./tools.html">Tools</a>
+        <a href="./playbook.html">Playbook</a>
+        <a href="./glossary.html">Glossary</a>
+      </nav>
+      <div>
+        <p>Last verified: Dec 29, 2026.</p>
+        <p>Product details are general and change. Check official docs before relying on them.</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>Student-made educational project. Not official documentation for Hermes Agent or Codex. Not affiliated with Nous Research or OpenAI.</p>
+    </div>
+  </footer>
+
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>
