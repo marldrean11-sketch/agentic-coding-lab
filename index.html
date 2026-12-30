@@ -54,11 +54,12 @@
     <div class="hero-copy">
       <p class="eyebrow">An interactive course · Beginner to intermediate</p>
       <h1>Learn to code with an agent—without outsourcing your brain.</h1>
-      <p class="lede">A hands-on guide to agentic coding with Hermes Agent and Codex. Learn how agents work, how to direct them, and how to verify what they actually do.</p>
+      <p class="lede">A hands-on course in working with AI coding agents. Learn the loop, write clearer requests, and verify the result—using Hermes Agent and Codex as examples.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="learn/01-what-is-agentic-coding.html">Start Module 01</a>
         <a class="btn btn-ghost" href="#loop">Explore the agent loop</a>
       </div>
+      <p class="hero-outcome"><span>By the end</span> Scope a small task, write a clear request, review the diff, and check that it works.</p>
       <p class="fine">A student-made educational project · Not official documentation for Hermes Agent or Codex.</p>
     </div>
 
@@ -107,23 +108,33 @@
       <h2>A practical course in working with AI coding agents.</h2>
       <p class="section-lede">This is not a list of tricks. It is a workflow for getting useful help from an agent while keeping your judgment, your code, and your accountability intact.</p>
     </div>
-    <div class="prose" style="max-width: 84ch;">
-      <p>Agentic coding means using an AI agent to help you plan, inspect, edit, run, and debug software. The agent can do more than complete a line of code or answer a question: it can use tools, work inside a project, and iterate when something fails. That makes it useful, and it makes supervision essential.</p>
-      <h3>Who it’s for</h3>
-      <ul>
-        <li>Beginners who are learning to code and want to use AI without copying code they don’t understand.</li>
-        <li>Intermediate developers who want a repeatable workflow for reviewing agent changes.</li>
-        <li>Students who need to finish a small project and understand what they submitted.</li>
-      </ul>
-      <h3>What you’ll need</h3>
-      <ul>
-        <li>A computer and a browser.</li>
-        <li>A code editor. VS Code is a good default, but any editor works.</li>
-        <li>A project folder. You can start with a single static HTML file.</li>
-        <li>Optional: Git/GitHub and access to an agent if you want to try the tools. You can read the concepts without either.</li>
-      </ul>
-      <p>The course uses English. It is aimed at beginner-to-intermediate learners, and it avoids assuming prior experience with AI agents.</p>
+    <div class="what-grid">
+      <div class="what-column">
+        <h3>What you’ll be able to do</h3>
+        <ul>
+          <li>Explain what an agent is and where it fits in a coding workflow.</li>
+          <li>Write a scoped request with context, constraints, and a definition of done.</li>
+          <li>Read a diff and run real checks instead of trusting a summary.</li>
+          <li>Apply least privilege, protect secrets, and document a small build.</li>
+        </ul>
+      </div>
+      <div class="what-column">
+        <h3>Who it’s for</h3>
+        <ul>
+          <li>Beginners learning to code who want to use AI without copying code they don’t understand.</li>
+          <li>Intermediate developers who want a repeatable workflow for reviewing agent changes.</li>
+          <li>Students who need to finish a small project and understand what they submitted.</li>
+        </ul>
+        <h3>What you’ll need</h3>
+        <ul>
+          <li>A computer and a browser.</li>
+          <li>A code editor. VS Code is a good default, but any editor works.</li>
+          <li>A project folder. You can start with a single static HTML file.</li>
+          <li>Optional: Git/GitHub and access to an agent. You can read the concepts without either.</li>
+        </ul>
+      </div>
     </div>
+    <p class="fine">The course uses English. It is aimed at beginner-to-intermediate learners and avoids assuming prior experience with AI agents.</p>
   </div>
 </section>
 
@@ -179,6 +190,8 @@
         <p class="iteration-note" data-iteration-note hidden></p>
       </div>
 
+      <p class="loop-hint">Use Previous/Next or Play to step through the example.</p>
+
       <div class="loop-controls">
         <button type="button" class="btn btn-ghost small" data-loop-prev>Previous</button>
         <button type="button" class="btn btn-primary small" data-loop-next>Next step</button>
@@ -192,7 +205,7 @@
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Course</p>
-      <h2>Six short modules, one practical habit.</h2>
+      <h2>Six short modules, one habit you can reuse.</h2>
       <p class="section-lede">Start with Module 01. Each module combines a short explanation, an example, and a small exercise. Use the Playbook when you need a checklist.</p>
     </div>
     <div class="module-list">
@@ -291,6 +304,20 @@
         <p>Copyable prompt templates and pre-flight, review, and safety checklists. Keep one beside you while you work.</p>
         <a class="btn btn-ghost small" href="playbook.html">Open the Playbook</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-section">
+  <div class="wrap cta-inner">
+    <div>
+      <p class="eyebrow">Start small</p>
+      <h2>One small task. One clear loop.</h2>
+      <p class="section-lede">Pick a tiny feature, scope it, and run the workflow. The Lab is there when you want more reps.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="learn/01-what-is-agentic-coding.html">Start Module 01</a>
+      <a class="btn btn-ghost" href="lab.html">Open the Lab</a>
     </div>
   </div>
 </section>

@@ -63,12 +63,14 @@ h1 {
   margin: 0;
   font-size: clamp(2.8rem, 6.4vw, 5.4rem);
   line-height: 0.96;
+  text-wrap: balance;
 }
 
 h2 {
   margin: 0 0 16px;
   font-size: clamp(2rem, 4vw, 3.2rem);
   line-height: 1.02;
+  text-wrap: balance;
 }
 
 h3 {
@@ -88,6 +90,7 @@ h4 {
 
 p {
   margin: 0 0 16px;
+  text-wrap: pretty;
 }
 
 ul,
@@ -371,6 +374,25 @@ small {
   color: #334039;
 }
 
+.hero-outcome {
+  max-width: 58ch;
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: #334039;
+  font-size: 0.96rem;
+}
+
+.hero-outcome span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--moss-dark);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -526,6 +548,31 @@ small {
 
 .prose {
   max-width: 74ch;
+}
+
+.what-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+
+.what-column h3 {
+  margin: 0 0 10px;
+  font-size: 1.35rem;
+}
+
+.what-column ul {
+  margin: 0 0 24px;
+  padding-left: 1.1rem;
+}
+
+.what-column ul:last-child {
+  margin-bottom: 0;
+}
+
+.what-column li {
+  color: #26312b;
 }
 
 .prose p,
@@ -906,6 +953,29 @@ code {
 
 .tools-section {
   background: var(--sage);
+}
+
+.cta-section {
+  background: var(--paper-2);
+  border-top: 1px solid var(--ink);
+}
+
+.cta-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 32px;
+  align-items: end;
+}
+
+.cta-inner h2 {
+  margin-bottom: 0;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
 }
 
 .tool-grid {
@@ -1570,6 +1640,12 @@ tbody tr:hover {
   font-size: 0.92rem;
 }
 
+.loop-hint {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
 .loop-controls {
   display: flex;
   flex-wrap: wrap;
@@ -1582,7 +1658,9 @@ tbody tr:hover {
 @media (max-width: 980px) {
   .hero-grid,
   .lesson-layout,
-  .module-grid {
+  .module-grid,
+  .what-grid,
+  .cta-inner {
     grid-template-columns: 1fr;
   }
 
@@ -1604,6 +1682,10 @@ tbody tr:hover {
 
   .hero-visual {
     max-width: 680px;
+  }
+
+  .cta-actions {
+    justify-content: flex-start;
   }
 }
 
