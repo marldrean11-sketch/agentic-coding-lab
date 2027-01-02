@@ -1,5 +1,38 @@
 (() => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motionToggle = document.getElementById("motion-toggle");
+  const motionKey = "prompt-oracle-motion";
+
+  function setMotion(enabled) {
+    document.documentElement.classList.toggle("motion-off", !enabled);
+    if (motionToggle) {
+      motionToggle.hidden = false;
+      motionToggle.setAttribute("aria-pressed", String(enabled));
+      motionToggle.setAttribute("aria-label", enabled ? "Motion on" : "Motion off");
+      const label = motionToggle.querySelector(".motion-label");
+      if (label) label.textContent = enabled ? "Motion on" : "Motion off";
+    }
+    try {
+      localStorage.setItem(motionKey, enabled ? "on" : "off");
+    } catch (error) {
+      // Storage can be unavailable in private mode; the toggle still works for the session.
+    }
+  }
+
+  if (motionToggle) {
+    let motionOn = !reduceMotion;
+    try {
+      motionOn = localStorage.getItem(motionKey) !== "off";
+    } catch (error) {
+      motionOn = !reduceMotion;
+    }
+    if (reduceMotion) motionOn = false;
+    setMotion(motionOn);
+    if (reduceMotion) motionToggle.disabled = true;
+    motionToggle.addEventListener("click", () => {
+      setMotion(motionToggle.getAttribute("aria-pressed") !== "true");
+    });
+  }
 
   async function copyText(text) {
     try {

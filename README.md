@@ -1,6 +1,6 @@
 # Prompt Oracle
 
-A dark, retro-futuristic classical-mythology / early-computer field guide to agentic coding with Hermes Agent and Codex. The identity blends oracle imagery, Roman chapter marks, CRT scanlines, chromatic glitch, an animated signal ticker, a live status line, and a warm near-black/warm-gray/antique-gold palette.
+A dark, retro-futuristic classical-mythology / early-computer field guide to agentic coding with Hermes Agent and Codex. The identity blends oracle imagery, Roman chapter marks, CRT scanlines, chromatic glitch, an animated signal ticker, a live status line, a header motion toggle, and a warm near-black/warm-gray/antique-gold palette.
 
 An interactive, beginner-to-intermediate educational site about agentic coding with Hermes Agent and Codex. It teaches a practical loop — **Prompt → Plan → Patch → Prove** — with emphasis on clear requests, context, permissions, verification, and human review.
 
@@ -50,6 +50,7 @@ For a project site, the repository name becomes the URL path. A custom domain ca
 
 ## What is interactive
 
+- The header **motion toggle** turns off the ticker, glitch, scan sweeps, and hover motion; the choice is saved in this browser.
 - The core **agent loop** on the home page, with Previous/Next and Play controls.
 - Quick-check quizzes with feedback and reset on the chapter pages.
 - A prompt coach in Chapter III and the Lab.
