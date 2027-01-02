@@ -170,6 +170,10 @@ home = f"""<section class="hero" id="top">
     </div>
 
     <div class="hero-visual">
+      <figure class="hero-art">
+        <img src="assets/images/lion-wood-print.png" alt="Lion wood print" />
+        <figcaption>Lion wood print · reference artwork</figcaption>
+      </figure>
       <div class="loop-card">
         <div class="loop-card-head">
           <span>The core loop</span>
