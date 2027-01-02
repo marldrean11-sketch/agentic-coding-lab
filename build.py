@@ -23,29 +23,48 @@ def page(title, description, content, active="", base="./"):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light">
-  <meta name="description" content="{description}">
-  <title>{title}</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2420'/%3E%3Cpath d='M20 40c0-8 6-14 14-14s14 6 14 14-6 14-14 14S20 48 20 40Z' fill='none' stroke='%23f3eee2' stroke-width='4'/%3E%3Cpath d='M42 40l8-8M42 24l8 8' fill='none' stroke='%23b94f35' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{base}assets/css/styles.css">
+  <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#070a09">
+    <meta name="description" content="{description}">
+    <title>{title}</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a09'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23e9e4d6' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23c9a46a'/%3E%3Cpath d='M32 8v10M32 46v10M8 32h10M46 32h10' stroke='%237fd6c4' stroke-width='2'/%3E%3Cpath d='M44 18l10-8M44 46l10 8' stroke='%23d77fa8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{base}assets/css/styles.css">
+    <link rel="stylesheet" href="{base}assets/css/dark.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="{base}index.html">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M5 12a7 7 0 0 1 12-4.5M19 12a7 7 0 0 1-12 4.5" stroke="currentColor" stroke-width="2"/>
-            <path d="M16 3.5v4.2M16 16.3v4.2M16 7.7l-3.2 2.2M16 16.3l-3.2 2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </span>
-        Agentic Coding Lab
-      </a>
+  <div class="statusbar" aria-hidden="true">
+      <div class="wrap status-inner">
+        <span>Prompt Oracle</span>
+        <span class="status-sep">/</span>
+        <span>Course 01</span>
+        <span class="status-sep">/</span>
+        <span>Human in the loop</span>
+        <span class="status-spacer"></span>
+        <span class="status-live"><i></i> System online</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="{base}index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="7.25" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="12" cy="12" r="2.4" fill="currentColor"/>
+              <path d="M12 2.5v3.2M12 18.3v3.2M2.5 12H5.7M18.3 12H21.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M18.5 4.5l2.4-2.4M18.5 19.5l2.4 2.4M5.5 4.5L3.1 2.1M5.5 19.5l-2.4 2.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Prompt Oracle</strong>
+            <small>Agentic coding course</small>
+          </span>
+        </a>
       <nav class="site-nav" aria-label="Primary">
 {nav_links(base, active)}
       </nav>
@@ -71,9 +90,10 @@ def page(title, description, content, active="", base="./"):
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <strong>The Agentic Coding Lab</strong>
-        <p>A student-made, interactive course about agentic coding with Hermes Agent and Codex.</p>
-      </div>
+              <strong>Prompt Oracle</strong>
+              <p>A retro-futuristic, mythic field guide to agentic coding with Hermes Agent and Codex.</p>
+              <p><span class="footer-terminal">&gt;</span> ready when you are.</p>
+            </div>
       <nav aria-label="Footer">
         <a href="{base}index.html">Home</a>
         <a href="{base}learn/index.html">Learn</a>
@@ -98,18 +118,41 @@ def page(title, description, content, active="", base="./"):
 """
 
 
-def module_row(num, title, description, tag, href):
+def module_row(num, myth, title, description, tag, href):
     return f"""        <a class="module-row" href="{href}">
           <span class="module-num">{num}</span>
           <div>
-            <h2 class="module-title">{title}</h2>
+            <p class="module-myth">{title}</p>
+            <h2 class="module-title">{myth}</h2>
             <p>{description}</p>
           </div>
           <span class="module-tag">{tag}</span>
         </a>"""
 
 
+CHAPTERS = {
+    "01": ("I", "The Automaton"),
+    "02": ("II", "The Nervous System"),
+    "03": ("III", "The Directive"),
+    "04": ("IV", "The Proof"),
+    "05": ("V", "The Ward"),
+    "06": ("VI", "The Forge"),
+}
+
+
+def chapter_label(label):
+    if not label or not label.startswith("Module "):
+        return label or ""
+    number, _, title = label.partition(": ")
+    roman = CHAPTERS.get(number.replace("Module ", ""), ("", ""))[0]
+    return f"Chapter {roman}: {title}"
+
+
 def lesson_page(number, title, summary, meta, content, toc, next_href, next_title, prev_href=None, prev_title=None):
+    chapter_num, chapter_name = CHAPTERS.get(number, ("", ""))
+    next_title = chapter_label(next_title)
+    if prev_title:
+        prev_title = chapter_label(prev_title)
     prev = ""
     if prev_href:
         prev = f'<a href="{prev_href}">← {prev_title}</a>'
@@ -120,30 +163,31 @@ def lesson_page(number, title, summary, meta, content, toc, next_href, next_titl
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
         <a href="../learn/index.html">Learn</a> <span aria-hidden="true">/</span>
-        Module {number}
+        Chapter {chapter_num} · {chapter_name}
       </nav>
 
       <header class="lesson-header">
-        <p class="eyebrow">Module {number} / Learn</p>
+        <div class="chapter-mark" aria-hidden="true">{chapter_num}</div>
+        <p class="eyebrow"><span class="chapter-index">{chapter_num}</span> Chapter · {chapter_name} <span class="eyebrow-sep">/</span> Learn</p>
         <h1>{title}</h1>
         <p class="lede">{summary}</p>
-        <div class="lesson-meta">{meta}</div>
+        <div class="lesson-meta"><span>Chapter {chapter_num}</span>{meta}</div>
       </header>
 
       <div class="lesson-layout">
         <div class="lesson-content">
           {content}
         </div>
-        <aside class="lesson-aside" aria-label="Module navigation">
-          <h2>In this module</h2>
+        <aside class="lesson-aside" aria-label="Chapter navigation">
+          <h2>Chapter contents</h2>
           <ul>
-{toc}
+|{toc}
           </ul>
           <div class="note">
-            <span class="note-label">Keep this in mind</span>
+            <span class="note-label">Oracle note</span>
             <p>The agent is a tool, not an authority. You stay responsible for what ships.</p>
           </div>
-          <p class="fine"><a href="../learn/index.html">All modules</a></p>
+          <p class="fine"><a href="../learn/index.html">All chapters</a></p>
         </aside>
       </div>
 
@@ -158,12 +202,12 @@ def lesson_page(number, title, summary, meta, content, toc, next_href, next_titl
 home = f"""<section class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">An interactive course · Beginner to intermediate</p>
-      <h1>Learn to code with an agent—without outsourcing your brain.</h1>
+      <p class="eyebrow">A mythic field guide · Beginner to intermediate</p>
+      <h1>Learn to code with an <span class="glitch" data-text="agent">agent</span>—without outsourcing your brain.</h1>
       <p class="lede">A hands-on course in working with AI coding agents. Learn the loop, write clearer requests, and verify the result—using Hermes Agent and Codex as examples.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="learn/01-what-is-agentic-coding.html">Start Module 01</a>
-        <a class="btn btn-ghost" href="#loop">Explore the agent loop</a>
+        <a class="btn btn-primary" href="learn/01-what-is-agentic-coding.html">Start Chapter I</a>
+        <a class="btn btn-ghost" href="#loop">Enter the loop</a>
       </div>
       <p class="hero-outcome"><span>By the end</span> Scope a small task, write a clear request, review the diff, and check that it works.</p>
       <p class="fine">A student-made educational project · Not official documentation for Hermes Agent or Codex.</p>
@@ -172,7 +216,7 @@ home = f"""<section class="hero" id="top">
     <div class="hero-visual">
       <div class="loop-card">
         <div class="loop-card-head">
-          <span>The core loop</span>
+          <span>Oracle loop / 01</span>
           <span class="status-pill">Human in the loop</span>
         </div>
         <ol class="loop-bars">
@@ -210,8 +254,8 @@ home = f"""<section class="hero" id="top">
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">What this is</p>
-      <h2>A practical course in working with AI coding agents.</h2>
+      <p class="eyebrow">The premise</p>
+            <h2>A practical course in working with AI coding agents.</h2>
       <p class="section-lede">This is not a list of tricks. It is a workflow for getting useful help from an agent while keeping your judgment, your code, and your accountability intact.</p>
     </div>
     <div class="what-grid">
@@ -247,8 +291,8 @@ home = f"""<section class="hero" id="top">
 <section class="section" id="loop">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Interactive / 01</p>
-      <h2>See one small task move through the loop.</h2>
+      <p class="eyebrow">Live loop / 01</p>
+            <h2>See one small task move through the loop.</h2>
       <p class="section-lede"><strong>Toy task:</strong> add a dark-mode toggle to a static study page. This is an illustrative example, not a real agent run.</p>
     </div>
 
@@ -310,17 +354,17 @@ home = f"""<section class="hero" id="top">
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Course</p>
-      <h2>Six short modules, one habit you can reuse.</h2>
-      <p class="section-lede">Start with Module 01. Each module combines a short explanation, an example, and a small exercise. Use the Playbook when you need a checklist.</p>
+      <p class="eyebrow">Chapters</p>
+            <h2>Six short chapters, one habit you can reuse.</h2>
+      <p class="section-lede">Start with Chapter I. Each chapter combines a short explanation, an example, and a small exercise. Use the Playbook when you need a checklist.</p>
     </div>
     <div class="module-list">
-{module_row("01", "What is agentic coding?", "Learn the difference between autocomplete, a chat assistant, and an agent—and why the loop changes how you work.", "Start here", "learn/01-what-is-agentic-coding.html")}
-{module_row("02", "How an agent works", "Explore the model, context, tools, permissions, and the failure modes that come with giving an agent access to a project.", "Concepts", "learn/02-how-agents-work.html")}
-{module_row("03", "Direct the agent", "Write clearer requests, choose useful context, set constraints, and define what “done” means before the agent starts.", "Prompting", "learn/03-direct-the-agent.html")}
-{module_row("04", "Check the work", "Read the diff, run real checks, reproduce the behavior, and treat the agent’s summary as a claim—not proof.", "Verification", "learn/04-check-the-work.html")}
-{module_row("05", "Stay safe", "Use least privilege, protect secrets, work reversibly with Git, and decide when to approve, ask, or block.", "Safety", "learn/05-stay-safe.html")}
-{module_row("06", "Build something small", "Run the full loop on a small portfolio feature, then document what you asked, what changed, and what you verified.", "Capstone", "learn/06-build-something-small.html")}
+{module_row("I", "The Automaton", "What is agentic coding?", "Learn the difference between autocomplete, a chat assistant, and an agent—and why the loop changes how you work.", "Start here", "learn/01-what-is-agentic-coding.html")}
+{module_row("II", "The Nervous System", "How an agent works", "Explore the model, context, tools, permissions, and the failure modes that come with giving an agent access to a project.", "Concepts", "learn/02-how-agents-work.html")}
+{module_row("III", "The Directive", "Direct the agent", "Write clearer requests, choose useful context, set constraints, and define what “done” means before the agent starts.", "Prompting", "learn/03-direct-the-agent.html")}
+{module_row("IV", "The Proof", "Check the work", "Read the diff, run real checks, reproduce the behavior, and treat the agent’s summary as a claim—not proof.", "Verification", "learn/04-check-the-work.html")}
+{module_row("V", "The Ward", "Stay safe", "Use least privilege, protect secrets, work reversibly with Git, and decide when to approve, ask, or block.", "Safety", "learn/05-stay-safe.html")}
+{module_row("VI", "The Forge", "Build something small", "Run the full loop on a small portfolio feature, then document what you asked, what changed, and what you verified.", "Capstone", "learn/06-build-something-small.html")}
     </div>
   </div>
 </section>
@@ -328,8 +372,8 @@ home = f"""<section class="hero" id="top">
 <section class="section tools-section" id="tools">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Tools</p>
-      <h2>Two agents, two ecosystems.</h2>
+      <p class="eyebrow">Instruments</p>
+            <h2>Two instruments, two ecosystems.</h2>
       <p class="section-lede">This course uses Hermes Agent and Codex as examples. The workflow matters more than the brand.</p>
     </div>
     <div class="tool-grid">
@@ -353,8 +397,8 @@ home = f"""<section class="hero" id="top">
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Practice</p>
-      <h2>Take it off the page.</h2>
+      <p class="eyebrow">Field exercises</p>
+            <h2>Take it off the page.</h2>
       <p class="section-lede">The course explains the workflow. The Lab gives you more reps, and the Playbook gives you the checklists you’ll actually use.</p>
     </div>
     <div class="playbook-grid">
@@ -375,12 +419,12 @@ home = f"""<section class="hero" id="top">
 <section class="section cta-section">
   <div class="wrap cta-inner">
     <div>
-      <p class="eyebrow">Start small</p>
-      <h2>One small task. One clear loop.</h2>
+      <p class="eyebrow">Begin</p>
+            <h2>One small task. One clear loop.</h2>
       <p class="section-lede">Pick a tiny feature, scope it, and run the workflow. The Lab is there when you want more reps.</p>
     </div>
     <div class="cta-actions">
-      <a class="btn btn-primary" href="learn/01-what-is-agentic-coding.html">Start Module 01</a>
+      <a class="btn btn-primary" href="learn/01-what-is-agentic-coding.html">Start Chapter I</a>
       <a class="btn btn-ghost" href="lab.html">Open the Lab</a>
     </div>
   </div>
@@ -406,11 +450,11 @@ learn_index = f"""<section class="page-header">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="../index.html">Home</a> <span aria-hidden="true">/</span> Learn
     </nav>
-    <p class="eyebrow">The course</p>
-    <h1>Learn agentic coding, one small loop at a time.</h1>
-    <p class="lede">Six modules take you from the basic mental model to a small capstone build. You will read short explanations, try small exercises, and practice the part that matters most: checking the work.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="01-what-is-agentic-coding.html">Start Module 01</a>
+    <p class="eyebrow">The field guide</p>
+        <h1>Learn agentic coding, one small loop at a time.</h1>
+        <p class="lede">Six chapters take you from the basic mental model to a small capstone build. You will read short explanations, try small exercises, and practice the part that matters most: checking the work.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="01-what-is-agentic-coding.html">Start Chapter I</a>
       <a class="btn btn-ghost" href="../lab.html">Try the Lab</a>
     </div>
   </div>
@@ -419,11 +463,11 @@ learn_index = f"""<section class="page-header">
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">How it works</p>
-      <h2>Read, try, reflect, repeat.</h2>
+      <p class="eyebrow">The method</p>
+            <h2>Read, try, reflect, repeat.</h2>
     </div>
     <ol class="steps">
-      <li data-step="01"><strong>Read the short lesson.</strong> Each module explains one idea, with an example and a warning about the common failure mode.</li>
+      <li data-step="01"><strong>Read the short lesson.</strong> Each chapter explains one idea, with an example and a warning about the common failure mode.</li>
       <li data-step="02"><strong>Try the exercise.</strong> The quizzes and prompts are small on purpose. You should be able to finish one in a few minutes.</li>
       <li data-step="03"><strong>Use the tool on something small.</strong> Pick a tiny task, scope it, and run the loop. Do not start with a whole application.</li>
       <li data-step="04"><strong>Reflect.</strong> Ask: What did the agent do? What did I check? What would I do differently?</li>
@@ -445,17 +489,17 @@ learn_index = f"""<section class="page-header">
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Modules</p>
-      <h2>Choose your starting point.</h2>
-      <p class="section-lede">Modules build on each other, but each one stands well on its own. If you are new, start at 01.</p>
+      <p class="eyebrow">Chapters</p>
+            <h2>Choose your starting point.</h2>
+            <p class="section-lede">Chapters build on each other, but each one stands well on its own. If you are new, start at Chapter I.</p>
     </div>
     <div class="module-list">
-{module_row("01", "What is agentic coding?", "Learn the difference between autocomplete, a chat assistant, and an agent—and why the loop changes how you work.", "Start here", "01-what-is-agentic-coding.html")}
-{module_row("02", "How an agent works", "Explore the model, context, tools, permissions, and the failure modes that come with giving an agent access to a project.", "Concepts", "02-how-agents-work.html")}
-{module_row("03", "Direct the agent", "Write clearer requests, choose useful context, set constraints, and define what “done” means before the agent starts.", "Prompting", "03-direct-the-agent.html")}
-{module_row("04", "Check the work", "Read the diff, run real checks, reproduce the behavior, and treat the agent’s summary as a claim—not proof.", "Verification", "04-check-the-work.html")}
-{module_row("05", "Stay safe", "Use least privilege, protect secrets, work reversibly with Git, and decide when to approve, ask, or block.", "Safety", "05-stay-safe.html")}
-{module_row("06", "Build something small", "Run the full loop on a small portfolio feature, then document what you asked, what changed, and what you verified.", "Capstone", "06-build-something-small.html")}
+{module_row("I", "The Automaton", "What is agentic coding?", "Learn the difference between autocomplete, a chat assistant, and an agent—and why the loop changes how you work.", "Start here", "01-what-is-agentic-coding.html")}
+{module_row("II", "The Nervous System", "How an agent works", "Explore the model, context, tools, permissions, and the failure modes that come with giving an agent access to a project.", "Concepts", "02-how-agents-work.html")}
+{module_row("III", "The Directive", "Direct the agent", "Write clearer requests, choose useful context, set constraints, and define what “done” means before the agent starts.", "Prompting", "03-direct-the-agent.html")}
+{module_row("IV", "The Proof", "Check the work", "Read the diff, run real checks, reproduce the behavior, and treat the agent’s summary as a claim—not proof.", "Verification", "04-check-the-work.html")}
+{module_row("V", "The Ward", "Stay safe", "Use least privilege, protect secrets, work reversibly with Git, and decide when to approve, ask, or block.", "Safety", "05-stay-safe.html")}
+{module_row("VI", "The Forge", "Build something small", "Run the full loop on a small portfolio feature, then document what you asked, what changed, and what you verified.", "Capstone", "06-build-something-small.html")}
     </div>
   </div>
 </section>
@@ -476,8 +520,8 @@ tools_page = f"""<section class="page-header">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="index.html">Home</a> <span aria-hidden="true">/</span> Tools
     </nav>
-    <p class="eyebrow">Tools</p>
-    <h1>Two agents, two ecosystems.</h1>
+    <p class="eyebrow">Instruments</p>
+        <h1>Two instruments, two ecosystems.</h1>
     <p class="lede">Hermes Agent and Codex are both AI coding agents, but they come from different ecosystems and expose different workflows. Use the comparison to decide what fits your task, your access, and your risk tolerance.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="learn/01-what-is-agentic-coding.html">Start with the concepts</a>
@@ -602,8 +646,8 @@ lab_page = f"""<section class="page-header">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="index.html">Home</a> <span aria-hidden="true">/</span> Lab
     </nav>
-    <p class="eyebrow">Practice room</p>
-    <h1>Try the workflow with smaller reps.</h1>
+    <p class="eyebrow">Field exercises</p>
+        <h1>Practice the loop with smaller reps.</h1>
     <p class="lede">The Lab is for practice, not performance. Use the prompt coach and context triage to build the habit of scoping before you delegate. These examples are illustrative; no agent is run for you.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#coach">Open the prompt coach</a>
@@ -740,8 +784,8 @@ playbook_page = f"""<section class="page-header">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="index.html">Home</a> <span aria-hidden="true">/</span> Playbook
     </nav>
-    <p class="eyebrow">Reference</p>
-    <h1>Keep the workflow beside you.</h1>
+    <p class="eyebrow">Field manual</p>
+        <h1>Keep the workflow beside you.</h1>
     <p class="lede">Copy the prompt template. Run the pre-flight check. Read the diff. Use the safety check before the agent touches anything important.</p>
     <div class="hero-actions">
       <button type="button" class="btn btn-primary" data-print>Print this page</button>
@@ -845,8 +889,8 @@ glossary_page = f"""<section class="page-header">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="index.html">Home</a> <span aria-hidden="true">/</span> Glossary
     </nav>
-    <p class="eyebrow">Reference</p>
-    <h1>Plain-language glossary.</h1>
+    <p class="eyebrow">Lexicon</p>
+        <h1>A plain-language lexicon.</h1>
     <p class="lede">Use this as a quick reference. Definitions are intentionally simple; for product-specific behavior, use the official docs.</p>
   </div>
 </section>
@@ -1693,44 +1737,44 @@ m06 = f"""<section id="goals">
 
 pages = {
     "index.html": page(
-        "The Agentic Coding Lab — Interactive Course",
+        "Prompt Oracle — Interactive Course",
         "An interactive, beginner-to-intermediate course about agentic coding with Hermes Agent and Codex.",
         home,
         active="home",
     ),
     "learn/index.html": page(
-        "Learn — The Agentic Coding Lab",
-        "Course overview and six modules for learning agentic coding.",
+        "Learn — Prompt Oracle",
+        "Course overview and six chapters for learning agentic coding.",
         learn_index,
         active="learn",
         base="../",
     ),
     "tools.html": page(
-        "Tools — The Agentic Coding Lab",
+        "Tools — Prompt Oracle",
         "A high-level comparison of Hermes Agent and Codex for agentic coding.",
         tools_page,
         active="tools",
     ),
     "lab.html": page(
-        "Lab — The Agentic Coding Lab",
+        "Lab — Prompt Oracle",
         "Practice exercises for prompting, context, and agentic coding workflows.",
         lab_page,
         active="lab",
     ),
     "playbook.html": page(
-        "Playbook — The Agentic Coding Lab",
+        "Playbook — Prompt Oracle",
         "Prompt templates and pre-flight, review, and safety checklists.",
         playbook_page,
         active="playbook",
     ),
     "glossary.html": page(
-        "Glossary — The Agentic Coding Lab",
+        "Glossary — Prompt Oracle",
         "Plain-language definitions for agentic coding and software engineering terms.",
         glossary_page,
         active="glossary",
     ),
     "learn/01-what-is-agentic-coding.html": page(
-        "What is agentic coding? — The Agentic Coding Lab",
+        "What is agentic coding? — Prompt Oracle",
         "An introduction to autocomplete, chat assistants, agents, and the agentic coding loop.",
         lesson_page(
             "01",
@@ -1748,7 +1792,7 @@ pages = {
         base="../",
     ),
     "learn/02-how-agents-work.html": page(
-        "How an agent works — The Agentic Coding Lab",
+        "How an agent works — Prompt Oracle",
         "Explore the model, context, tools, loop, permissions, and common failure modes of an AI agent.",
         lesson_page(
             "02",
@@ -1766,7 +1810,7 @@ pages = {
         base="../",
     ),
     "learn/03-direct-the-agent.html": page(
-        "Direct the agent — The Agentic Coding Lab",
+        "Direct the agent — Prompt Oracle",
         "Write clearer requests, choose useful context, set constraints, and define done before delegating.",
         lesson_page(
             "03",
@@ -1784,7 +1828,7 @@ pages = {
         base="../",
     ),
     "learn/04-check-the-work.html": page(
-        "Check the work — The Agentic Coding Lab",
+        "Check the work — Prompt Oracle",
         "Learn to read diffs, run real checks, and treat an agent's summary as a claim rather than proof.",
         lesson_page(
             "04",
@@ -1802,7 +1846,7 @@ pages = {
         base="../",
     ),
     "learn/05-stay-safe.html": page(
-        "Stay safe — The Agentic Coding Lab",
+        "Stay safe — Prompt Oracle",
         "Use least privilege, protect secrets, work reversibly with Git, and decide when to approve, ask, or block.",
         lesson_page(
             "05",
@@ -1820,7 +1864,7 @@ pages = {
         base="../",
     ),
     "learn/06-build-something-small.html": page(
-        "Build something small — The Agentic Coding Lab",
+        "Build something small — Prompt Oracle",
         "Run the full agentic coding loop on a small portfolio feature and document what you verified.",
         lesson_page(
             "06",

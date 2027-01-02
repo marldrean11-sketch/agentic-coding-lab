@@ -3,29 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light">
-  <meta name="description" content="An interactive, beginner-to-intermediate course about agentic coding with Hermes Agent and Codex.">
-  <title>The Agentic Coding Lab — Interactive Course</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2420'/%3E%3Cpath d='M20 40c0-8 6-14 14-14s14 6 14 14-6 14-14 14S20 48 20 40Z' fill='none' stroke='%23f3eee2' stroke-width='4'/%3E%3Cpath d='M42 40l8-8M42 24l8 8' fill='none' stroke='%23b94f35' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/styles.css">
+  <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#070a09">
+    <meta name="description" content="An interactive, beginner-to-intermediate course about agentic coding with Hermes Agent and Codex.">
+    <title>Prompt Oracle — Interactive Course</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a09'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23e9e4d6' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23c9a46a'/%3E%3Cpath d='M32 8v10M32 46v10M8 32h10M46 32h10' stroke='%237fd6c4' stroke-width='2'/%3E%3Cpath d='M44 18l10-8M44 46l10 8' stroke='%23d77fa8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/styles.css">
+    <link rel="stylesheet" href="./assets/css/dark.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="./index.html">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M5 12a7 7 0 0 1 12-4.5M19 12a7 7 0 0 1-12 4.5" stroke="currentColor" stroke-width="2"/>
-            <path d="M16 3.5v4.2M16 16.3v4.2M16 7.7l-3.2 2.2M16 16.3l-3.2 2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </span>
-        Agentic Coding Lab
-      </a>
+  <div class="statusbar" aria-hidden="true">
+      <div class="wrap status-inner">
+        <span>Prompt Oracle</span>
+        <span class="status-sep">/</span>
+        <span>Course 01</span>
+        <span class="status-sep">/</span>
+        <span>Human in the loop</span>
+        <span class="status-spacer"></span>
+        <span class="status-live"><i></i> System online</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="7.25" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="12" cy="12" r="2.4" fill="currentColor"/>
+              <path d="M12 2.5v3.2M12 18.3v3.2M2.5 12H5.7M18.3 12H21.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M18.5 4.5l2.4-2.4M18.5 19.5l2.4 2.4M5.5 4.5L3.1 2.1M5.5 19.5l-2.4 2.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Prompt Oracle</strong>
+            <small>Agentic coding course</small>
+          </span>
+        </a>
       <nav class="site-nav" aria-label="Primary">
         <a href="./learn/index.html">Learn</a>
         <a href="./lab.html">Lab</a>
@@ -52,12 +71,12 @@
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">An interactive course · Beginner to intermediate</p>
-      <h1>Learn to code with an agent—without outsourcing your brain.</h1>
+      <p class="eyebrow">A mythic field guide · Beginner to intermediate</p>
+      <h1>Learn to code with an <span class="glitch" data-text="agent">agent</span>—without outsourcing your brain.</h1>
       <p class="lede">A hands-on course in working with AI coding agents. Learn the loop, write clearer requests, and verify the result—using Hermes Agent and Codex as examples.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="learn/01-what-is-agentic-coding.html">Start Module 01</a>
-        <a class="btn btn-ghost" href="#loop">Explore the agent loop</a>
+        <a class="btn btn-primary" href="learn/01-what-is-agentic-coding.html">Start Chapter I</a>
+        <a class="btn btn-ghost" href="#loop">Enter the loop</a>
       </div>
       <p class="hero-outcome"><span>By the end</span> Scope a small task, write a clear request, review the diff, and check that it works.</p>
       <p class="fine">A student-made educational project · Not official documentation for Hermes Agent or Codex.</p>
@@ -66,7 +85,7 @@
     <div class="hero-visual">
       <div class="loop-card">
         <div class="loop-card-head">
-          <span>The core loop</span>
+          <span>Oracle loop / 01</span>
           <span class="status-pill">Human in the loop</span>
         </div>
         <ol class="loop-bars">
@@ -104,8 +123,8 @@
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">What this is</p>
-      <h2>A practical course in working with AI coding agents.</h2>
+      <p class="eyebrow">The premise</p>
+            <h2>A practical course in working with AI coding agents.</h2>
       <p class="section-lede">This is not a list of tricks. It is a workflow for getting useful help from an agent while keeping your judgment, your code, and your accountability intact.</p>
     </div>
     <div class="what-grid">
@@ -141,8 +160,8 @@
 <section class="section" id="loop">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Interactive / 01</p>
-      <h2>See one small task move through the loop.</h2>
+      <p class="eyebrow">Live loop / 01</p>
+            <h2>See one small task move through the loop.</h2>
       <p class="section-lede"><strong>Toy task:</strong> add a dark-mode toggle to a static study page. This is an illustrative example, not a real agent run.</p>
     </div>
 
@@ -204,55 +223,61 @@
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Course</p>
-      <h2>Six short modules, one habit you can reuse.</h2>
-      <p class="section-lede">Start with Module 01. Each module combines a short explanation, an example, and a small exercise. Use the Playbook when you need a checklist.</p>
+      <p class="eyebrow">Chapters</p>
+            <h2>Six short chapters, one habit you can reuse.</h2>
+      <p class="section-lede">Start with Chapter I. Each chapter combines a short explanation, an example, and a small exercise. Use the Playbook when you need a checklist.</p>
     </div>
     <div class="module-list">
         <a class="module-row" href="learn/01-what-is-agentic-coding.html">
-          <span class="module-num">01</span>
+          <span class="module-num">I</span>
           <div>
-            <h2 class="module-title">What is agentic coding?</h2>
+            <p class="module-myth">What is agentic coding?</p>
+            <h2 class="module-title">The Automaton</h2>
             <p>Learn the difference between autocomplete, a chat assistant, and an agent—and why the loop changes how you work.</p>
           </div>
           <span class="module-tag">Start here</span>
         </a>
         <a class="module-row" href="learn/02-how-agents-work.html">
-          <span class="module-num">02</span>
+          <span class="module-num">II</span>
           <div>
-            <h2 class="module-title">How an agent works</h2>
+            <p class="module-myth">How an agent works</p>
+            <h2 class="module-title">The Nervous System</h2>
             <p>Explore the model, context, tools, permissions, and the failure modes that come with giving an agent access to a project.</p>
           </div>
           <span class="module-tag">Concepts</span>
         </a>
         <a class="module-row" href="learn/03-direct-the-agent.html">
-          <span class="module-num">03</span>
+          <span class="module-num">III</span>
           <div>
-            <h2 class="module-title">Direct the agent</h2>
+            <p class="module-myth">Direct the agent</p>
+            <h2 class="module-title">The Directive</h2>
             <p>Write clearer requests, choose useful context, set constraints, and define what “done” means before the agent starts.</p>
           </div>
           <span class="module-tag">Prompting</span>
         </a>
         <a class="module-row" href="learn/04-check-the-work.html">
-          <span class="module-num">04</span>
+          <span class="module-num">IV</span>
           <div>
-            <h2 class="module-title">Check the work</h2>
+            <p class="module-myth">Check the work</p>
+            <h2 class="module-title">The Proof</h2>
             <p>Read the diff, run real checks, reproduce the behavior, and treat the agent’s summary as a claim—not proof.</p>
           </div>
           <span class="module-tag">Verification</span>
         </a>
         <a class="module-row" href="learn/05-stay-safe.html">
-          <span class="module-num">05</span>
+          <span class="module-num">V</span>
           <div>
-            <h2 class="module-title">Stay safe</h2>
+            <p class="module-myth">Stay safe</p>
+            <h2 class="module-title">The Ward</h2>
             <p>Use least privilege, protect secrets, work reversibly with Git, and decide when to approve, ask, or block.</p>
           </div>
           <span class="module-tag">Safety</span>
         </a>
         <a class="module-row" href="learn/06-build-something-small.html">
-          <span class="module-num">06</span>
+          <span class="module-num">VI</span>
           <div>
-            <h2 class="module-title">Build something small</h2>
+            <p class="module-myth">Build something small</p>
+            <h2 class="module-title">The Forge</h2>
             <p>Run the full loop on a small portfolio feature, then document what you asked, what changed, and what you verified.</p>
           </div>
           <span class="module-tag">Capstone</span>
@@ -264,8 +289,8 @@
 <section class="section tools-section" id="tools">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Tools</p>
-      <h2>Two agents, two ecosystems.</h2>
+      <p class="eyebrow">Instruments</p>
+            <h2>Two instruments, two ecosystems.</h2>
       <p class="section-lede">This course uses Hermes Agent and Codex as examples. The workflow matters more than the brand.</p>
     </div>
     <div class="tool-grid">
@@ -289,8 +314,8 @@
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Practice</p>
-      <h2>Take it off the page.</h2>
+      <p class="eyebrow">Field exercises</p>
+            <h2>Take it off the page.</h2>
       <p class="section-lede">The course explains the workflow. The Lab gives you more reps, and the Playbook gives you the checklists you’ll actually use.</p>
     </div>
     <div class="playbook-grid">
@@ -311,12 +336,12 @@
 <section class="section cta-section">
   <div class="wrap cta-inner">
     <div>
-      <p class="eyebrow">Start small</p>
-      <h2>One small task. One clear loop.</h2>
+      <p class="eyebrow">Begin</p>
+            <h2>One small task. One clear loop.</h2>
       <p class="section-lede">Pick a tiny feature, scope it, and run the workflow. The Lab is there when you want more reps.</p>
     </div>
     <div class="cta-actions">
-      <a class="btn btn-primary" href="learn/01-what-is-agentic-coding.html">Start Module 01</a>
+      <a class="btn btn-primary" href="learn/01-what-is-agentic-coding.html">Start Chapter I</a>
       <a class="btn btn-ghost" href="lab.html">Open the Lab</a>
     </div>
   </div>
@@ -339,9 +364,10 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <strong>The Agentic Coding Lab</strong>
-        <p>A student-made, interactive course about agentic coding with Hermes Agent and Codex.</p>
-      </div>
+              <strong>Prompt Oracle</strong>
+              <p>A retro-futuristic, mythic field guide to agentic coding with Hermes Agent and Codex.</p>
+              <p><span class="footer-terminal">&gt;</span> ready when you are.</p>
+            </div>
       <nav aria-label="Footer">
         <a href="./index.html">Home</a>
         <a href="./learn/index.html">Learn</a>

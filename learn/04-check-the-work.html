@@ -3,29 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light">
-  <meta name="description" content="Learn to read diffs, run real checks, and treat an agent's summary as a claim rather than proof.">
-  <title>Check the work — The Agentic Coding Lab</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2420'/%3E%3Cpath d='M20 40c0-8 6-14 14-14s14 6 14 14-6 14-14 14S20 48 20 40Z' fill='none' stroke='%23f3eee2' stroke-width='4'/%3E%3Cpath d='M42 40l8-8M42 24l8 8' fill='none' stroke='%23b94f35' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css">
+  <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#070a09">
+    <meta name="description" content="Learn to read diffs, run real checks, and treat an agent's summary as a claim rather than proof.">
+    <title>Check the work — Prompt Oracle</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a09'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23e9e4d6' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23c9a46a'/%3E%3Cpath d='M32 8v10M32 46v10M8 32h10M46 32h10' stroke='%237fd6c4' stroke-width='2'/%3E%3Cpath d='M44 18l10-8M44 46l10 8' stroke='%23d77fa8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/dark.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="../index.html">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M5 12a7 7 0 0 1 12-4.5M19 12a7 7 0 0 1-12 4.5" stroke="currentColor" stroke-width="2"/>
-            <path d="M16 3.5v4.2M16 16.3v4.2M16 7.7l-3.2 2.2M16 16.3l-3.2 2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </span>
-        Agentic Coding Lab
-      </a>
+  <div class="statusbar" aria-hidden="true">
+      <div class="wrap status-inner">
+        <span>Prompt Oracle</span>
+        <span class="status-sep">/</span>
+        <span>Course 01</span>
+        <span class="status-sep">/</span>
+        <span>Human in the loop</span>
+        <span class="status-spacer"></span>
+        <span class="status-live"><i></i> System online</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="7.25" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="12" cy="12" r="2.4" fill="currentColor"/>
+              <path d="M12 2.5v3.2M12 18.3v3.2M2.5 12H5.7M18.3 12H21.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M18.5 4.5l2.4-2.4M18.5 19.5l2.4 2.4M5.5 4.5L3.1 2.1M5.5 19.5l-2.4 2.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Prompt Oracle</strong>
+            <small>Agentic coding course</small>
+          </span>
+        </a>
       <nav class="site-nav" aria-label="Primary">
         <a href="../learn/index.html" aria-current="page">Learn</a>
         <a href="../lab.html">Lab</a>
@@ -53,14 +72,15 @@
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
         <a href="../learn/index.html">Learn</a> <span aria-hidden="true">/</span>
-        Module 04
+        Chapter IV · The Proof
       </nav>
 
       <header class="lesson-header">
-        <p class="eyebrow">Module 04 / Learn</p>
+        <div class="chapter-mark" aria-hidden="true">IV</div>
+        <p class="eyebrow"><span class="chapter-index">IV</span> Chapter · The Proof <span class="eyebrow-sep">/</span> Learn</p>
         <h1>Check the work</h1>
         <p class="lede">Read the diff, run real checks, reproduce the behavior, and treat the agent’s summary as a claim—not proof.</p>
-        <div class="lesson-meta"><span>Verification</span><span>Some command-line comfort helps</span><span>Includes a diff review</span></div>
+        <div class="lesson-meta"><span>Chapter IV</span><span>Verification</span><span>Some command-line comfort helps</span><span>Includes a diff review</span></div>
       </header>
 
       <div class="lesson-layout">
@@ -174,10 +194,10 @@
   </ol>
 </div>
         </div>
-        <aside class="lesson-aside" aria-label="Module navigation">
-          <h2>In this module</h2>
+        <aside class="lesson-aside" aria-label="Chapter navigation">
+          <h2>Chapter contents</h2>
           <ul>
-            <li><a href="#goals">What you’ll be able to do</a></li>
+|            <li><a href="#goals">What you’ll be able to do</a></li>
             <li><a href="#summary">The summary is not proof</a></li>
             <li><a href="#diff">Read the diff</a></li>
             <li><a href="#checks">Run real checks</a></li>
@@ -186,16 +206,16 @@
             <li><a href="#try-it">Try it</a></li>
           </ul>
           <div class="note">
-            <span class="note-label">Keep this in mind</span>
+            <span class="note-label">Oracle note</span>
             <p>The agent is a tool, not an authority. You stay responsible for what ships.</p>
           </div>
-          <p class="fine"><a href="../learn/index.html">All modules</a></p>
+          <p class="fine"><a href="../learn/index.html">All chapters</a></p>
         </aside>
       </div>
 
       <div class="pagination">
-        <a href="03-direct-the-agent.html">← Module 03: Direct the agent</a>
-        <a href="05-stay-safe.html">Module 05: Stay safe →</a>
+        <a href="03-direct-the-agent.html">← Chapter III: Direct the agent</a>
+        <a href="05-stay-safe.html">Chapter V: Stay safe →</a>
       </div>
     </div>
   </main>
@@ -203,9 +223,10 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <strong>The Agentic Coding Lab</strong>
-        <p>A student-made, interactive course about agentic coding with Hermes Agent and Codex.</p>
-      </div>
+              <strong>Prompt Oracle</strong>
+              <p>A retro-futuristic, mythic field guide to agentic coding with Hermes Agent and Codex.</p>
+              <p><span class="footer-terminal">&gt;</span> ready when you are.</p>
+            </div>
       <nav aria-label="Footer">
         <a href="../index.html">Home</a>
         <a href="../learn/index.html">Learn</a>

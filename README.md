@@ -1,4 +1,6 @@
-# The Agentic Coding Lab
+# Prompt Oracle
+
+A dark, retro-futuristic classical-mythology / early-computer field guide to agentic coding with Hermes Agent and Codex. The identity blends oracle imagery, Roman chapter marks, CRT scanlines, chromatic glitch, and a bone/gold/mint palette.
 
 An interactive, beginner-to-intermediate educational site about agentic coding with Hermes Agent and Codex. It teaches a practical loop — **Prompt → Plan → Patch → Prove** — with emphasis on clear requests, context, permissions, verification, and human review.
 
@@ -7,7 +9,7 @@ This is a student-made educational project. It is **not** official documentation
 ## Pages
 
 - `index.html` — landing page, core loop, course overview, tools summary, and next steps.
-- `learn/index.html` — course overview and the six module links.
+- `learn/index.html` — course overview and the six chapter links.
 - `learn/01-what-is-agentic-coding.html` — autocomplete vs chat vs agents, and what “agentic” means.
 - `learn/02-how-agents-work.html` — model, context, tools, runtime, loop, permissions, and failure modes.
 - `learn/03-direct-the-agent.html` — request shape, context triage, plan-first vs act-first, and a prompt coach.
@@ -33,9 +35,9 @@ The site uses static HTML, CSS, and JavaScript. Relative paths work when the fol
 python build.py
 ```
 
-It writes `index.html`, `learn/index.html`, `tools.html`, `lab.html`, `playbook.html`, `glossary.html`, and the six module pages. If you edit a generated HTML file directly, rerunning `build.py` will overwrite that change.
+It writes `index.html`, `learn/index.html`, `tools.html`, `lab.html`, `playbook.html`, `glossary.html`, and the six chapter pages. If you edit a generated HTML file directly, rerunning `build.py` will overwrite that change.
 
-The page templates live near the top of `build.py`; the module content is defined as Python strings before the `pages` dictionary. The script writes only the generated HTML files and does not touch `assets/` or `preview.png`.
+The page templates live near the top of `build.py`; the lesson content is defined as Python strings before the `pages` dictionary. The script writes only the generated HTML files and does not touch `assets/` or `preview.png`.
 
 ## Deploy to GitHub Pages
 
@@ -49,11 +51,11 @@ For a project site, the repository name becomes the URL path. A custom domain ca
 ## What is interactive
 
 - The core **agent loop** on the home page, with Previous/Next and Play controls.
-- Quick-check quizzes with feedback and reset on the module pages.
-- A prompt coach in Module 03 and the Lab.
-- A diff-review exercise in Module 04.
-- Permission scenarios in Module 05.
-- A capstone tracker in Module 06 that saves to `localStorage` in the browser.
+- Quick-check quizzes with feedback and reset on the chapter pages.
+- A prompt coach in Chapter III and the Lab.
+- A diff-review exercise in Chapter IV.
+- Permission scenarios in Chapter V.
+- A capstone tracker in Chapter VI that saves to `localStorage` in the browser.
 - A searchable glossary.
 - Copy buttons for prompt templates and code snippets.
 
@@ -86,6 +88,7 @@ The Lab is a practice simulation, not a live connection to Hermes Agent, Codex, 
 ├── glossary.html
 ├── assets/
 │   ├── css/styles.css
+│   ├── css/dark.css
 │   └── js/main.js
 ├── build.py
 └── preview.png
