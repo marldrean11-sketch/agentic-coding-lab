@@ -518,4 +518,39 @@
   if (printButton) {
     printButton.addEventListener("click", () => window.print());
   }
+
+  const statusText = document.getElementById("status-text");
+  if (statusText && !reduceMotion) {
+    const statuses = ["System online", "Loop ready", "Human approval ready", "Local only"];
+    let statusIndex = 0;
+    window.setInterval(() => {
+      statusIndex = (statusIndex + 1) % statuses.length;
+      statusText.textContent = statuses[statusIndex];
+    }, 3600);
+  }
+
+  const glitchTargets = Array.from(document.querySelectorAll(".glitch"));
+  if (glitchTargets.length && !reduceMotion) {
+    const glitchTimers = new WeakMap();
+
+    function triggerGlitch(element) {
+      element.classList.remove("is-glitching");
+      void element.offsetWidth;
+      element.classList.add("is-glitching");
+      window.clearTimeout(glitchTimers.get(element));
+      glitchTimers.set(
+        element,
+        window.setTimeout(
+          () => element.classList.remove("is-glitching"),
+          220 + Math.random() * 300
+        )
+      );
+    }
+
+    window.setInterval(() => {
+      glitchTargets.forEach((element) => {
+        if (Math.random() < 0.6) triggerGlitch(element);
+      });
+    }, 2600);
+  }
 })();

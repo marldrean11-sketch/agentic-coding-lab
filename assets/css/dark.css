@@ -917,39 +917,219 @@ tbody tr:hover {
   color: var(--gold-bright);
 }
 
-/* Glitch accent */
+/* Signal ticker */
+
+.ticker {
+  overflow: hidden;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(11, 9, 8, 0.72);
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 38s linear infinite;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ticker-track span {
+  padding-right: 2rem;
+}
+
+.ticker-sep {
+  padding-right: 2rem;
+  color: var(--gold);
+}
+
+@keyframes tickerScroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Heavy glitch accent */
 
 .glitch {
   position: relative;
   display: inline-block;
+  transform: translateZ(0);
 }
 
 .glitch::before,
 .glitch::after {
   content: attr(data-text);
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   opacity: 0;
   pointer-events: none;
+  z-index: 1;
 }
 
 .glitch::before {
   color: var(--cyan);
-  transform: translate(-2px, -1px);
-  clip-path: inset(0 0 60% 0);
+  clip-path: inset(0 0 100% 0);
 }
 
 .glitch::after {
   color: var(--magenta);
-  transform: translate(2px, 1px);
-  clip-path: inset(60% 0 0 0);
+  clip-path: inset(100% 0 0 0);
 }
 
 .glitch:hover::before,
-.glitch:hover::after {
-  opacity: 0.9;
+.glitch:hover::after,
+.glitch:focus-within::before,
+.glitch:focus-within::after,
+.glitch.is-glitching::before,
+.glitch.is-glitching::after {
+  opacity: 1;
+  animation: glitchSlice 0.38s steps(2, end) both;
+}
+
+@keyframes glitchSlice {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+  12% {
+    opacity: 1;
+  }
+  24% {
+    transform: translate(-4px, -2px);
+    clip-path: inset(12% 0 58% 0);
+  }
+  38% {
+    transform: translate(3px, 1px);
+    clip-path: inset(52% 0 24% 0);
+  }
+  52% {
+    transform: translate(-2px, 0);
+    clip-path: inset(30% 0 44% 0);
+  }
+  68% {
+    transform: translate(2px, -1px);
+    clip-path: inset(68% 0 12% 0);
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+/* Living signals */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before {
+    animation: gridDrift 30s linear infinite;
+  }
+
+  .hero::after {
+    animation: heroGlow 9s ease-in-out infinite;
+  }
+
+  .loop-card::before,
+  .loop-lab::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 28%;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(201, 164, 106, 0.14),
+      transparent
+    );
+    transform: skewX(-18deg);
+    animation: cardSweep 7s linear infinite;
+  }
+
+  .loop-card:hover::before,
+  .loop-lab:hover::before {
+    animation-duration: 2.4s;
+  }
+
+  .status-live i {
+    animation-duration: 1.4s;
+  }
+
+  .module-row:hover {
+    transform: translateX(4px);
+  }
+
+  .module-row:hover .module-title {
+    text-shadow: 1px 0 rgba(201, 164, 106, 0.4), -1px 0 rgba(121, 198, 178, 0.28);
+  }
+
+  .loop-step:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes gridDrift {
+  to {
+    background-position: 64px 64px;
+  }
+}
+
+@keyframes heroGlow {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+}
+
+@keyframes cardSweep {
+  0% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(520%) skewX(-18deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+    transform: none;
+  }
+
+  .glitch::before,
+  .glitch::after {
+    display: none;
+  }
+
+  .hero::before,
+  .hero::after,
+  .loop-card::before,
+  .loop-lab::before {
+    animation: none;
+  }
+
+  .module-row:hover,
+  .loop-step:hover {
+    transform: none;
+  }
 }
 
 /* Responsive additions */
