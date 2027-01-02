@@ -1020,7 +1020,6 @@ m01 = f"""<section id="goals">
 </section>
 
 <section id="try-it">
-<h2>Try it</h2>
 <div class="exercise">
   <p class="exercise-kicker">Try it</p>
   <h2>Write one agentic task</h2>
@@ -1152,7 +1151,6 @@ m02 = f"""<section id="goals">
 </section>
 
 <section id="try-it">
-<h2>Try it</h2>
 <div class="exercise">
   <p class="exercise-kicker">Try it</p>
   <h2>Trace one task</h2>
@@ -1288,7 +1286,6 @@ m03 = f"""<section id="goals">
 </section>
 
 <section id="try-it">
-<h2>Try it</h2>
 <div class="exercise">
   <p class="exercise-kicker">Try it</p>
   <h2>Rewrite one real request</h2>
@@ -1405,7 +1402,6 @@ m04 = """<section id="goals">
 </section>
 
 <section id="try-it">
-<h2>Try it</h2>
 <div class="exercise">
   <p class="exercise-kicker">Try it</p>
   <h2>Review a small change</h2>
@@ -1556,7 +1552,6 @@ m05 = f"""<section id="goals">
 </section>
 
 <section id="try-it">
-<h2>Try it</h2>
 <div class="exercise">
   <p class="exercise-kicker">Try it</p>
   <h2>Run a pre-flight check</h2>
@@ -1679,7 +1674,6 @@ m06 = f"""<section id="goals">
 </section>
 
 <section id="try-it">
-<h2>Try it</h2>
 <div class="exercise">
   <p class="exercise-kicker">Try it</p>
   <h2>Document one loop</h2>
