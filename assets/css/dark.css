@@ -2,22 +2,22 @@
    Loaded after styles.css so it can restyle the existing components. */
 
 :root {
-  --paper: #070a09;
-  --paper-2: #0b100d;
-  --paper-3: #101713;
-  --ink: #e9e4d6;
-  --muted: #9fa89d;
-  --moss: #7fbfa1;
-  --moss-dark: #b9d7c4;
-  --persimmon: #c96a57;
-  --persimmon-dark: #e08a76;
-  --sage: #14211a;
-  --line: rgba(233, 228, 214, 0.16);
-  --line-strong: rgba(233, 228, 214, 0.34);
+  --paper: #0b0908;
+  --paper-2: #110d0b;
+  --paper-3: #17110d;
+  --ink: #e8dfd0;
+  --muted: #9b948a;
+  --moss: #7f9b86;
+  --moss-dark: #a9c0ac;
+  --persimmon: #b86b57;
+  --persimmon-dark: #d9917d;
+  --sage: #1b1410;
+  --line: rgba(232, 223, 208, 0.14);
+  --line-strong: rgba(232, 223, 208, 0.3);
   --gold: #c9a46a;
-  --gold-bright: #e2c48b;
-  --cyan: #7fd6c4;
-  --magenta: #d77fa8;
+  --gold-bright: #e0c08a;
+  --cyan: #79c6b2;
+  --magenta: #c98aa6;
   --serif: "Cinzel", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --sans: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
@@ -73,7 +73,7 @@ body::after {
 /* Status bar and header */
 
 .statusbar {
-  background: #050706;
+  background: #080605;
   border-bottom: 1px solid var(--line);
 }
 
@@ -101,15 +101,15 @@ body::after {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--moss-dark);
+  color: var(--gold);
 }
 
 .status-live i {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--moss-dark);
-  box-shadow: 0 0 8px var(--moss-dark);
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
   animation: statusBlink 2.4s steps(2, start) infinite;
 }
 
@@ -209,7 +209,7 @@ body::after {
 
 .mobile-nav nav a:hover,
 .mobile-nav nav a[aria-current="page"] {
-  background: rgba(127, 214, 196, 0.12);
+  background: rgba(201, 164, 106, 0.14);
 }
 
 .mobile-cta {
@@ -299,12 +299,12 @@ body::after {
 }
 
 .lede {
-  color: #d6d2c4;
+  color: #d8cfbf;
 }
 
 .hero-outcome {
   border-top-color: var(--line-strong);
-  color: #d6d2c4;
+  color: #d8cfbf;
 }
 
 .hero-outcome span {
@@ -371,7 +371,7 @@ body::after {
 
 .loop-note {
   border-top-color: var(--line-strong);
-  color: #d6d2c4;
+  color: #d8cfbf;
 }
 
 .visual-caption {
@@ -438,7 +438,7 @@ body::after {
 }
 
 .section-lede {
-  color: #d6d2c4;
+  color: #d8cfbf;
 }
 
 .breadcrumb {
@@ -453,7 +453,7 @@ body::after {
 
 .prose p,
 .prose li {
-  color: #d6d2c4;
+  color: #d8cfbf;
 }
 
 .prose h2,
@@ -468,7 +468,7 @@ body::after {
 
 .prose pre {
   border: 1px solid var(--line-strong);
-  background: #050706;
+  background: #080605;
   color: #dce3d8;
 }
 
@@ -479,17 +479,17 @@ body::after {
 }
 
 .note {
-  border-color: rgba(127, 214, 196, 0.3);
-  background: rgba(127, 214, 196, 0.07);
+  border-color: rgba(201, 164, 106, 0.32);
+  background: rgba(201, 164, 106, 0.07);
 }
 
 .note-label {
-  color: var(--moss-dark);
+  color: var(--gold-bright);
 }
 
 .note-warning {
-  border-color: rgba(224, 138, 118, 0.35);
-  background: rgba(224, 138, 118, 0.07);
+  border-color: rgba(184, 107, 87, 0.38);
+  background: rgba(184, 107, 87, 0.08);
 }
 
 .note-warning .note-label {
@@ -516,7 +516,7 @@ body::after {
 }
 
 .exercise > p {
-  color: #d6d2c4;
+  color: #d8cfbf;
 }
 
 .takeaways {
@@ -640,7 +640,7 @@ body::after {
 }
 
 .module-row p {
-  color: #d6d2c4;
+  color: #d8cfbf;
 }
 
 .module-tag {
@@ -655,7 +655,7 @@ body::after {
 }
 
 .needs span {
-  color: #d6d2c4;
+  color: #d8cfbf;
 }
 
 .tools-section {
@@ -667,7 +667,7 @@ body::after {
 }
 
 .tool p {
-  color: #d6d2c4;
+  color: #d8cfbf;
 }
 
 .table-wrap {
@@ -683,7 +683,7 @@ th {
 }
 
 tbody tr:hover {
-  background: rgba(127, 214, 196, 0.07);
+  background: rgba(232, 223, 208, 0.07);
 }
 
 /* Quiz, coach, diff, permissions, tracker */
@@ -700,7 +700,7 @@ tbody tr:hover {
 
 .quiz-options button:hover:not(:disabled) {
   border-color: var(--ink);
-  background: rgba(127, 214, 196, 0.09);
+  background: rgba(201, 164, 106, 0.12);
 }
 
 .quiz-feedback.is-correct {
@@ -713,7 +713,7 @@ tbody tr:hover {
 
 .coach-output {
   border: 1px solid var(--line-strong);
-  background: #050706;
+  background: #080605;
   color: var(--ink);
 }
 
@@ -722,11 +722,11 @@ tbody tr:hover {
 }
 
 .coach-prompt {
-  color: #d6d2c4;
+  color: #d8cfbf;
 }
 
 .coach-feedback {
-  color: #c9cdc1;
+  color: #c8bfae;
 }
 
 .coach-feedback strong {
@@ -763,7 +763,7 @@ tbody tr:hover {
 
 .issue-list span,
 .scenario p {
-  color: #d6d2c4;
+  color: #d8cfbf;
 }
 
 .choice {
@@ -801,7 +801,7 @@ tbody tr:hover {
 
 .playbook-card pre {
   border: 1px solid var(--line-strong);
-  background: #050706;
+  background: #080605;
   color: var(--ink);
 }
 
@@ -810,7 +810,7 @@ tbody tr:hover {
 }
 
 .terms dd {
-  color: #d6d2c4;
+  color: #d8cfbf;
 }
 
 .glossary-tools input {
@@ -849,7 +849,7 @@ tbody tr:hover {
 
 .loop-step:hover {
   border-color: var(--ink);
-  background: rgba(127, 214, 196, 0.09);
+  background: rgba(201, 164, 106, 0.12);
 }
 
 .loop-step.is-active {
@@ -867,7 +867,7 @@ tbody tr:hover {
 }
 
 .loop-step .loop-desc {
-  color: #d6d2c4;
+  color: #d8cfbf;
 }
 
 .loop-step.is-active .loop-desc {
@@ -883,7 +883,7 @@ tbody tr:hover {
 }
 
 .stage-grid p {
-  color: #d6d2c4;
+  color: #d8cfbf;
 }
 
 .iteration-note {
@@ -899,7 +899,7 @@ tbody tr:hover {
 
 .site-footer {
   border-top-color: var(--line-strong);
-  background: #050706;
+  background: #080605;
   color: var(--muted);
 }
 
