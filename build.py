@@ -45,7 +45,7 @@ def page(title, description, content, active="", base="./"):
         <span class="status-sep">/</span>
         <span>Human in the loop</span>
         <span class="status-spacer"></span>
-        <span class="status-live"><i></i> System online</span>
+        <span class="status-live"><i></i> <span id="status-text">System online</span></span>
       </div>
     </div>
 
@@ -61,7 +61,7 @@ def page(title, description, content, active="", base="./"):
             </svg>
           </span>
           <span class="brand-text">
-            <strong>Prompt Oracle</strong>
+            <strong class="glitch" data-text="Prompt Oracle">Prompt Oracle</strong>
             <small>Agentic coding course</small>
           </span>
         </a>
@@ -87,10 +87,25 @@ def page(title, description, content, active="", base="./"):
 {content}
   </main>
 
-  <footer class="site-footer">
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Prompt → Plan → Patch → Prove</span><span class="ticker-sep">✦</span>
+        <span>Human in the loop</span><span class="ticker-sep">✦</span>
+        <span>Context first</span><span class="ticker-sep">✦</span>
+        <span>No secrets in prompts</span><span class="ticker-sep">✦</span>
+        <span>Verify, don’t trust</span><span class="ticker-sep">✦</span>
+        <span>Prompt → Plan → Patch → Prove</span><span class="ticker-sep">✦</span>
+        <span>Human in the loop</span><span class="ticker-sep">✦</span>
+        <span>Context first</span><span class="ticker-sep">✦</span>
+        <span>No secrets in prompts</span><span class="ticker-sep">✦</span>
+        <span>Verify, don’t trust</span><span class="ticker-sep">✦</span>
+      </div>
+    </div>
+
+    <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-              <strong>Prompt Oracle</strong>
+              <strong class="glitch" data-text="Prompt Oracle">Prompt Oracle</strong>
               <p>A retro-futuristic, mythic field guide to agentic coding with Hermes Agent and Codex.</p>
               <p><span class="footer-terminal">&gt;</span> ready when you are.</p>
             </div>
