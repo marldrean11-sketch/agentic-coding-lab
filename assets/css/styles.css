@@ -411,25 +411,6 @@ small {
   justify-items: stretch;
 }
 
-.hero-art {
-  margin: 0;
-  border: 1px solid var(--ink);
-  background: var(--paper-3);
-}
-
-.hero-art img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-.hero-art figcaption {
-  padding: 10px 14px;
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-
 .loop-card {
   position: relative;
   padding: 22px;
